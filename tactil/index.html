@@ -1,0 +1,662 @@
+<!-- SENSOR TÀCTIL CAPACITIU -->
+
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor tàctil · Fabriquem sensors!</title>
+  <link rel="stylesheet" href="../../css/estil.css">
+  <link rel="stylesheet" href="simulador.css">
+  <script src="sensor.js" defer></script>
+  <script src="../../js/navegacio.js" defer></script>
+</head>
+
+<body>
+
+<!-- CAPÇALERA I ÍNDEX LATERAL -->
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="sidebar-brand">
+  <a class="brand" href="../../index.html"><span aria-hidden="true">⚙</span>FABRIQUEM SENSORS!</a>
+  <p class="collection">Guies de construcció i experimentació</p>
+  </div>
+
+  <nav aria-label="Índex de la guia">
+  <p class="nav-title"><a href="#presentacio">SENSOR TÀCTIL</a></p>
+    <a href="#presentacio">Presentació i aplicacions</a>
+    <a href="#principi">Principi de funcionament</a>
+    <a href="#propostes">Propostes constructives</a>
+    <a href="#materials">Criteris de construcció</a>
+    <a href="#referencies">Models de referència</a>
+    <a href="#connexio">Connexió i programació</a>
+    <a href="#caracteritzacio">Assaigs i caracterització</a>
+    <a class="nav-home" href="../../index.html">← Tornar a l'inici</a>
+  </nav>
+  </aside>
+
+  <main id="contingut">
+
+<!-- 01. PRESENTACIÓ I APLICACIONS -->
+
+<section id="presentacio" class="hero">
+
+<div class="hero-title hero-compact">
+
+  <div>
+    <h1>SENSOR TÀCTIL</h1>
+    <p class="subtitle">Detecció del contacte i l'apropament sense elements mòbils</p>
+  </div>
+
+  <img class="hero-image"
+       src="imatges/sensor-tactil.webp"
+       alt="Prototip de sensor tàctil">
+
+  <p class="intro">Els sensors tàctils permeten detectar el contacte amb una superfície sense necessitat d'aplicar-hi pressió. Segons el seu principi de funcionament, poden detectar també l'apropament de la mà. Alguns exemples d'aplicació:</p>
+
+</div>
+
+  <div class="applications">
+  <figure><img src="imatges/aplicacio-1.webp" alt="Mascotes robòtiques"><figcaption>Mascotes robòtiques</figcaption></figure>
+  <figure><img src="imatges/aplicacio-2.webp" alt="Comandaments tàctils"><figcaption>Comandaments tàctils</figcaption></figure>
+  <figure><img src="imatges/aplicacio-3.webp" alt="Postals interactives"><figcaption>Postals interactives</figcaption></figure>
+  <figure><img src="imatges/aplicacio-4.webp" alt="Estructures inestables"><figcaption>Estructures poc estables</figcaption></figure>
+  <figure><img src="imatges/aplicacio-5.webp" alt="Instruments musicals"><figcaption>Instruments musicals</figcaption></figure>
+  </div>
+
+</section>
+
+<!-- 02. PRINCIPI DE FUNCIONAMENT -->
+
+<section id="principi">
+
+<h2>Principi de funcionament</h2>
+
+<p>Podem construir sensors tàctils a partir de superfícies conductores, anomenades <strong>elèctrodes</strong>,
+  aprofitant les propietats elèctriques del cos humà. Podem fer-ho de dues maneres:</p>
+
+<h3 class="orange">Detecció tàctil resistiva</h3>
+
+<p>Es basa en la <strong>conductivitat elèctrica del cos humà</strong>. Quan toquem simultàniament dos elèctrodes connectats a un circuit elèctric, el nostre cos permet el pas d'un corrent molt petit, fet que permet detectar el contacte.<br>
+En aquest cas cal que els elèctrodes siguin accessibles, ja que la pell hi ha d'establir un contacte elèctric directe.</p>
+
+<h3 class="orange">Detecció tàctil capacitiva</h3>
+
+<p>Es basa en la detecció de <strong>variacions de la capacitat elèctrica</strong> d'un elèctrode.<br>
+Quan apropem un dit o la mà a l'elèctrode, el nostre cos, que és conductor de l'electricitat, modifica la seva   capacitat elèctrica. Aquesta variació permet detectar el contacte o l'apropament sense necessitat d'establir   un contacte elèctric directe amb l'elèctrode.<br>
+
+Això permet recobrir-lo amb materials aïllants, com ara paper, plàstic o teixit, i integrar-lo sota la superfície   dels objectes.</p>
+
+<!-- SIMULADOR DEL SENSOR TÀCTIL: MODES RESISTIU I CAPACITIU -->
+
+<p class="experimenta">
+  <strong>Experimenta amb el simulador:</strong> selecciona el mode de detecció, apropa i allunya el dit i prova diferents recobriments. Compara el comportament del sensor en els dos modes.
+</p>
+
+<div class="simulator tactil-simulator" id="sim-tactil" data-mode="capacitiu">
+
+  <div class="sim-drawing tactil-dibuix">
+
+    <div class="tactil-selector" role="group" aria-label="Mode de detecció">
+      <button type="button" class="tactil-mode" data-mode="resistiu" aria-pressed="false">Mode resistiu</button>
+      <button type="button" class="tactil-mode" data-mode="capacitiu" aria-pressed="true">Mode capacitiu</button>
+    </div>
+
+    <svg id="tactil-esquema" viewBox="0 76 500 244"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img"
+         aria-label="Secció esquemàtica del sensor amb un dit que s'apropa a l'elèctrode a través d'un recobriment aïllant">
+      <defs>
+        <linearGradient id="tactil-metall" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#DCE2E7"/>
+          <stop offset="50%" stop-color="#B5C1CA"/>
+          <stop offset="100%" stop-color="#8797A4"/>
+        </linearGradient>
+
+        <linearGradient id="tactil-pell" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stop-color="#F2C9AD"/>
+          <stop offset="100%" stop-color="#E3AB87"/>
+        </linearGradient>
+
+        <marker id="tactil-fletxa" markerWidth="7" markerHeight="7"
+                refX="3.5" refY="3.5" orient="auto-start-reverse"
+                markerUnits="userSpaceOnUse">
+          <path d="M1 1 L6 3.5 L1 6" fill="none"
+                stroke="#657784" stroke-width="1.2"/>
+        </marker>
+      </defs>
+
+      <!-- Suport aïllant -->
+      <rect x="57" y="267" width="374" height="22" rx="3"
+            fill="#D4B58E" stroke="#A88B68" stroke-width="1.4"/>
+      <path d="M64 275 H424 M64 282 H424" stroke="#B89B77"
+            stroke-width="0.8" opacity=".8"/>
+
+      <!-- Mode capacitiu: un únic elèctrode -->
+      <g id="tactil-capacitiu-dibuix">
+      <path id="tactil-cable" d=""
+            fill="none" stroke="#298751" stroke-width="4"
+            stroke-linecap="round" stroke-linejoin="round"/>
+      <rect id="tactil-electrode" x="170" y="260" width="160" height="7"
+            rx="1" fill="url(#tactil-metall)"
+            stroke="#697E8C" stroke-width="1.2"/>
+
+      <text x="25" y="306" text-anchor="middle" fill="#536576" font-size="12" font-weight="600">P0</text>
+      </g>
+
+      <!-- Mode resistiu: dos elèctrodes independents, P0 i GND -->
+      <g id="tactil-resistiu-dibuix" display="none">
+        <path d="M115 263.5 H35 Q25 263.5 25 273.5 V291"
+              fill="none" stroke="#298751" stroke-width="4" stroke-linecap="round"/>
+        <path d="M373 263.5 H453 Q463 263.5 463 273.5 V291"
+              fill="none" stroke="#536576" stroke-width="4" stroke-linecap="round"/>
+        <rect x="115" y="260" width="122" height="7" rx="1"
+              fill="url(#tactil-metall)" stroke="#697E8C" stroke-width="1.2"/>
+        <rect x="251" y="260" width="122" height="7" rx="1"
+              fill="url(#tactil-metall)" stroke="#697E8C" stroke-width="1.2"/>
+        <text x="25" y="306" text-anchor="middle" fill="#536576" font-size="12" font-weight="600">P0</text>
+        <text x="463" y="306" text-anchor="middle" fill="#536576" font-size="12" font-weight="600">GND</text>
+      </g>
+
+      <!-- Recobriment: el gruix i el color canvien -->
+      <rect id="tactil-recobriment" x="57" y="254" width="374" height="6"
+            rx="1" fill="#F2E3C9" fill-opacity=".72"
+            stroke="#B79D78" stroke-width="1.2"/>
+
+      <!-- Línies esquemàtiques de la interacció elèctrica -->
+      <g id="tactil-camp" fill="none" stroke="#DA951F"
+         stroke-width="1.5" stroke-dasharray="4 4"
+         stroke-linecap="round" aria-hidden="true">
+        <path/><path/><path/><path/><path/><path/><path/>
+      </g>
+
+      <!-- Dit en secció lateral; el punt de contacte és y=0 -->
+      <g id="tactil-dit" transform="translate(250 220)">
+        <path d="M-31 -86
+                 Q-40 -76 -39 -57
+                 L-37 -29
+                 Q-35 -7 -19 -2
+                 Q-14 0 -11 0
+                 H11
+                 Q23 -1 28 -13
+                 Q34 -23 34 -43
+                 L33 -75
+                 Q32 -86 19 -88
+                 Z"
+              fill="url(#tactil-pell)" stroke="#AF8064" stroke-width="1.5"/>
+        <path d="M-30 -55 Q-24 -58 -18 -56"
+              fill="none" stroke="#BF947A" stroke-width="1.2"/>
+        <text x="-46" y="-62" text-anchor="end"
+              fill="#657784" font-size="12">Dit</text>
+        <path d="M-42 -58 H-35" stroke="#657784" stroke-width="1"/>
+      </g>
+
+      <!-- El dit fa de pont conductor quan toca els dos elèctrodes descoberts -->
+      <g id="tactil-pont" display="none">
+        <path d="M233 263 V258 Q233 245 244 245 Q255 245 255 258 V263"
+              stroke="#237B4B" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <circle cx="233" cy="260" r="3" fill="#237B4B"/>
+        <circle cx="255" cy="260" r="3" fill="#237B4B"/>
+      </g>
+
+      <!-- Distància mesurada des de la superfície exterior -->
+      <g id="tactil-cota" stroke="#657784" fill="none" stroke-width="1.2">
+        <line id="tactil-guia-dit" x1="290" x2="448" y1="220" y2="220"
+              stroke-dasharray="4 4" opacity=".65"/>
+        <line id="tactil-guia-superficie" x1="431" x2="448" y1="254" y2="254"
+              stroke-dasharray="4 4"/>
+        <line id="tactil-cota-linia" x1="444" x2="444" y1="220" y2="254"
+              marker-start="url(#tactil-fletxa)" marker-end="url(#tactil-fletxa)"/>
+      </g>
+      <text id="tactil-cota-text" x="443" y="237" text-anchor="end"
+            fill="#536576" font-size="12" font-weight="600">6 mm</text>
+
+      <!-- Punt de contacte del dit amb el recobriment -->
+      <circle id="tactil-contacte" cx="250" cy="254" r="3.5"
+              fill="#237B4B" display="none"/>
+    </svg>
+
+    <div class="legend">
+      <span><i class="tactil-llegenda-suport"></i>Suport</span>
+      <span><i class="tactil-llegenda-electrode"></i>Elèctrode</span>
+      <span><i id="tactil-color-material"></i><span id="tactil-llegenda-material">Recobriment</span></span>
+      <span id="tactil-llegenda-capacitiu"><i class="tactil-llegenda-camp"></i>Camp elèctric (esquemàtic)</span>
+      <span id="tactil-llegenda-resistiu" hidden><i class="tactil-llegenda-pont"></i>Connexió a través del cos</span>
+    </div>
+
+    <div class="tactil-resposta">
+      <div id="tactil-resposta-capacitiu">
+      <div class="tactil-resposta-cap">
+        <strong>Variació relativa de la capacitat</strong>
+        <span id="tactil-intensitat">Baixa</span>
+      </div>
+      <div class="tactil-mesurador" role="meter"
+           aria-label="Variació relativa simulada de la capacitat"
+           aria-valuemin="0" aria-valuemax="100"
+           aria-valuenow="0" aria-valuetext="Baixa">
+        <span id="tactil-barra"></span>
+        <span class="tactil-llindar" aria-hidden="true"></span>
+      </div>
+      <div class="tactil-escala">
+        <span>Baixa</span><span class="tactil-llindar-etiqueta">Llindar simulat</span><span>Alta</span>
+      </div>
+
+      </div>
+
+      <div id="tactil-resposta-resistiu" hidden>
+        <div class="tactil-resposta-cap">
+          <strong>Circuit elèctric</strong>
+          <span id="tactil-circuit">Obert</span>
+        </div>
+        <p id="tactil-motiu" class="tactil-motiu">El dit no toca els elèctrodes.</p>
+      </div>
+
+      <div class="contact-state" aria-live="polite">
+        <span class="state-dot" id="tactil-punt" aria-hidden="true"></span>
+        <strong id="tactil-estat">Sensor desactivat</strong>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sim-controls tactil-controls">
+
+    <div class="tactil-control">
+      <div class="tactil-control-cap">
+        <label for="tactil-distancia">Distància del dit</label>
+        <output id="tactil-distancia-valor" for="tactil-distancia">6 mm</output>
+      </div>
+      <input id="tactil-distancia" type="range" min="0" max="25" step="1" value="6">
+      <div class="range-labels"><span>Contacte</span><span>25 mm</span></div>
+    </div>
+
+    <div class="tactil-control" id="tactil-control-superficie">
+      <div class="tactil-control-cap">
+        <label for="tactil-superficie">Superfície de l'elèctrode</label>
+        <output id="tactil-superficie-valor" for="tactil-superficie">25 cm²</output>
+      </div>
+      <input id="tactil-superficie" type="range" min="4" max="100" step="1" value="25">
+      <div class="range-labels"><span>4 cm²</span><span>100 cm²</span></div>
+    </div>
+
+    <div class="tactil-control">
+      <label for="tactil-material">Material de recobriment</label>
+      <select id="tactil-material">
+        <option value="cap">Sense recobriment</option>
+        <option value="paper" selected>Paper</option>
+        <option value="cartro">Cartró</option>
+        <option value="plastic">Plàstic</option>
+        <option value="feltre">Feltre</option>
+        <option value="eva">Goma EVA</option>
+      </select>
+    </div>
+
+    <div class="tactil-control" id="tactil-control-gruix">
+      <div class="tactil-control-cap">
+        <label for="tactil-gruix">Gruix del recobriment</label>
+        <output id="tactil-gruix-valor" for="tactil-gruix">1 mm</output>
+      </div>
+      <input id="tactil-gruix" type="range" min="0.5" max="8" step="0.5" value="1">
+      <div class="range-labels"><span>0,5 mm</span><span>8 mm</span></div>
+    </div>
+
+    <div class="button-row">
+      <button type="button" class="secondary" id="tactil-reinicia">Reinicia</button>
+    </div>
+
+    <p class="small tactil-nota" id="tactil-nota">
+      Model qualitatiu, no calibrat. El dibuix no és a escala i el llindar
+      de detecció és il·lustratiu.
+    </p>
+
+  </div>
+</div>
+
+<p class="key">
+  En mode resistiu cal establir contacte elèctric directe amb tots dos elèctrodes. En mode capacitiu, la sensibilitat depèn, entre altres factors, de la <strong>superfície de l'elèctrode, del material i del gruix del recobriment.</strong>
+</p>
+
+</section>
+
+<!-- 03. PROPOSTES CONSTRUCTIVES -->
+
+<section id="propostes">
+
+  <h2>Propostes constructives</h2>
+
+  <p>Podem construir sensors tàctils amb superfícies conductores de diferents formes, dimensions i graus de flexibilitat, adaptant-les a les característiques de l'objecte en què volem integrar el sensor i al mode de detecció escollit.</p>
+
+  <div class="models-grid models-grid-tactil">
+
+    <div class="model-card">
+      <img src="imatges/model-d.webp"
+           alt="Dos elèctrodes conductors separats sobre un suport aïllant">
+      <strong>A. Doble elèctrode</strong>
+      <span>Dues superfícies conductores accessibles i prou properes per tocar-les simultàniament.<br>Detecció resistiva</span>
+    </div>
+
+    <div class="model-card">
+      <img src="imatges/model-a.webp"
+           alt="Elèctrode pla d'alumini sobre un suport aïllant">
+      <strong>B. Elèctrode pla</strong>
+      <span>Làmina conductora fixada sobre un suport aïllant.<br>Detecció capacitiva</span>
+    </div>
+
+    <div class="model-card">
+      <img src="imatges/model-b.webp"
+           alt="Elèctrode conductor adherit a l'interior d'una carcassa">
+      <strong>C. Elèctrode integrat<br>en una carcassa</strong>
+      <span>Làmina conductora adherida a la cara interior
+        d'una carcassa aïllant.<br>Detecció capacitiva</span>
+    </div>
+
+    <div class="model-card">
+      <img src="imatges/model-c.webp"
+           alt="Elèctrode flexible integrat entre capes de teixit">
+      <strong>D. Elèctrode tèxtil</strong>
+      <span>Superfície conductora flexible integrada
+        en una estructura tèxtil.<br>Detecció capacitiva</span>
+    </div>
+
+  </div>
+
+<p class="key">
+  El tipus d'interacció que volem aconseguir condiciona el disseny del sensor. En mode resistiu, els elèctrodes han de ser accessibles al tacte. En mode capacitiu, podem ocultar-los sota materials aïllants i integrar-los en objectes de diferents formes i textures.
+</p>
+
+</section>
+
+
+<!-- 04. MATERIALS I CRITERIS DE CONSTRUCCIÓ -->
+
+<section id="materials" style="margin-top: 50px;">
+
+<h2>Materials i criteris de construcció</h2>
+
+<div class="material-list">
+
+  <article class="material">
+    <img src="imatges/material-electrodes.webp"
+         alt="Paper d'alumini, cinta de coure, teixit i fil conductor">
+    <div>
+      <h3>Elèctrodes</h3>
+      <p>Podem utilitzar paper d'alumini, cinta de coure, malles metàl·liques, teixits conductors, fil de cosir 
+conductor o pintura conductora. La tria del material dependrà de la forma, les dimensions i la flexibilitat que vulguem donar al sensor.<br>En mode resistiu, la superfície conductora ha de quedar accessible al tacte, mentre que en mode capacitiu pot quedar oculta.</p>
+    </div>
+  </article>
+
+  <article class="material">
+    <img src="imatges/material-suports.webp"
+         alt="Suports de cartró, plàstic, fusta i feltre">
+    <div>
+      <h3>Carcasses i suports aïllants</h3>
+      <p>Podem utilitzar cartró, fusta, recipients de plàstic o materials tèxtils. El suport ha de permetre fixar 
+      l'elèctrode i adaptar-lo a la forma de l'objecte que volem dotar de sensibilitat.</p>
+    </div>
+  </article>
+
+  <article class="material">
+    <img src="imatges/material-recobriments.webp"
+         alt="Mostres de paper, plàstic, goma EVA, tela, feltre i pelatge sintètic">
+    <div>
+      <h3>Materials de recobriment</h3>
+      <p>Paper, cartolina, plàstic, goma EVA, tela, feltre o pelatge sintètic. En els sensors capacitius, aquests materials permeten protegir o ocultar l'elèctrode sense impedir necessàriament la detecció. Cal tenir especialment en compte el material i el gruix del recobriment.</p>
+    </div>
+  </article>
+
+  <article class="material">
+    <img src="imatges/material-fixacio.webp"
+         alt="Cintes adhesives, cola, agulla i fil">
+    <div>
+      <h3>Elements de fixació</h3>
+      <p>Podem utilitzar cola, cinta adhesiva o costures per fixar els elèctrodes al suport.<br>En els sensors resistius, cal evitar cobrir les superfícies de contacte amb materials aïllants. En els capacitius, convé evitar la formació de cambres d'aire entre l'elèctrode i el recobriment.</p>
+    </div>
+  </article>
+
+  <article class="material">
+    <img src="imatges/material-connexions.webp"
+         alt="Pinces de cocodril, cables, fil conductor i fermalls metàl·lics">
+    <div>
+      <h3>Connexions elèctriques</h3>
+      <p>Podem utilitzar pinces de cocodril durant el prototipatge o fixar els cables directament als elèctrodes mitjançant cinta adhesiva o soldadura. En els muntatges tèxtils podem utilitzar fil de cosir conductor i botons automàtics metàl·lics. Cal garantir un bon contacte elèctric.</p>
+    </div>
+  </article>
+
+</div>
+
+<h3 class="orange">Aspectes constructius</h3>
+
+<p>En el disseny del sensor cal tenir especialment en compte els aspectes següents:</p>
+
+<ul>
+  <li>La superfície i la geometria dels elèctrodes.</li>
+  <li>La separació entre elèctrodes per facilitar el contacte simultani en els sensors resistius.</li>
+  <li>El material i el gruix del recobriment en els sensors capacitius.</li>
+  <li>La flexibilitat del conjunt.</li>
+  <li>La longitud i el recorregut dels cables de connexió.</li>
+  <li>La proximitat d'altres elements conductors.</li>
+  <li>La separació entre zones sensibles independents per evitar activacions no desitjades.</li>
+</ul>
+
+<h3 class="orange">Fabricació digital</h3>
+
+<p>El tall làser, el plòter de tall i la impressió 3D ens permeten adaptar els elements del sensor a les característiques de cada prototip i facilitar l'experimentació amb el seu disseny:</p>
+
+<ul>
+  <li>Elèctrodes de diferents formes i dimensions retallats amb un plòter de tall.</li>
+  <li>Suports aïllants i plantilles fabricatsmitjançant tall làser.</li>
+  <li>Carcasses impreses en 3D amb diferents geometries i gruixos de paret.</li>
+  <li>Dispositius per facilitar els assaigs de caracterització del sensor.</li>
+</ul>
+
+<!-- MODELS DE REFERÈNCIA -->
+<h3 class="orange" id="referencies">Models de referència</h3>
+
+<p>Aquests exemples ens permeten descobrir altres maneres de construir sensors basats en el mateix principi de funcionament i trobar idees per adaptar o millorar el nostre disseny:</p>
+
+<div class="reference-grid">
+
+  <a href="https://microbit.org/ca/projects/make-it-code-it/guitar-1-touch-tunes/"
+     target="_blank" rel="noopener">
+    <img src="imatges/ref-5.webp" alt="Guitarra de cartró amb elèctrodes de paper d'alumini">
+    <span>Guitarra amb<br>sensors tàctils resistius<br>
+    <span style="font-size: 0.85em;">micro:bit ↗</span></span>
+  </a>
+
+  <a href="https://learn.browndoggadgets.com/Guide/Ticklebot/303"
+     target="_blank" rel="noopener">
+    <img src="imatges/ref-4.webp" alt="Robot Ticklebot sensible al tacte">
+    <span>Robot sensible<br>amb cinta conductora<br>
+    <span style="font-size: 0.85em;">Brown Dog Gadgets ↗</span></span>
+  </a>
+
+  <a href="https://www.hackster.io/bare-conductive/making-distance-sensors-713dfe"
+     target="_blank" rel="noopener">
+    <img src="imatges/ref-1.webp" alt="Sensor amb pintura conductora">
+    <span>Elèctrode amb<br>pintura conductora<br>
+    <span style="font-size: 0.85em;">Bare Conductive ↗</span></span>
+  </a>
+
+  <a href="https://www.youtube.com/watch?v=e1DXuOvg2hM"
+     target="_blank" rel="noopener">
+    <img src="imatges/ref-3.webp" alt="Criatura tèxtil sensible a les carícies">
+    <span>Sensor tèxtil amb<br>fil conductor<br>
+    <span style="font-size: 0.85em;">Helen Leigh ↗</span></span>
+  </a>
+
+</div>
+
+</section>
+
+<!-- ASSAIGS I CARACTERITZACIÓ -->
+<section id="caracteritzacio" style="margin-top: 50px;">
+
+  <h2>Assaigs i caracterització</h2>
+
+  <p>Mitjançant diferents assaigs podem analitzar com influeixen les decisions constructives en la sensibilitat del sensor i caracteritzar la resposta del prototip obtingut. Per fer-ho, connectarem el sensor a la micro:bit configurant l'entrada en mode tàctil capacitiu.</p>
+
+  <p class="key">El disseny i l'experimentació amb aquests sensors ens permeten treballar conceptes com la capacitat elèctrica, el camp elèctric, les propietats dels materials conductors i aïllants i la integració de sensors en superfícies de diferents formes i textures.</p>
+
+  <h3 class="orange">Experimentem amb el disseny</h3>
+
+  <p>Amb el simulador hem pogut explorar com influeixen algunes variables constructives en la sensibilitat del sensor. Ara comprovarem experimentalment aquesta influència amb sensors reals, modificant una sola variable cada vegada i mantenint constants la resta.</p>
+
+  <div class="experiments">
+
+    <article>
+      <img src="imatges/exp-1-superficie.webp"
+           alt="Elèctrodes de diferents superfícies">
+      <h4>Superfície de l'elèctrode</h4>
+      <p>Construïm elèctrodes de diferents dimensions i analitzem com varia la distància d'activació.</p>
+    </article>
+
+    <article>
+      <img src="imatges/exp-2-electrode.webp"
+           alt="Elèctrodes de diferents materials conductors">
+      <h4>Material de l'elèctrode</h4>
+      <p>Comparem la resposta d'elèctrodes de la mateixa superfície fabricats amb diferents materials conductors.</p>
+    </article>
+
+    <article>
+      <img src="imatges/exp-3-recobriment.webp"
+           alt="Sensors amb recobriments de diferents materials">
+      <h4>Material del recobriment</h4>
+      <p>Experimentem amb diferents materials de recobriment de gruix similar i analitzem com afecten la sensibilitat del sensor.</p>
+    </article>
+
+    <article>
+      <img src="imatges/exp-4-gruix.webp"
+           alt="Sensors amb recobriments de diferents gruixos">
+      <h4>Gruix del recobriment</h4>
+      <p>Variem el gruix del recobriment mantenint el mateix material i comprovem com influeix en la distància d'activació.</p>
+    </article>
+
+  </div>
+
+  <h3 class="orange">Caracteritzem la resposta del sensor</h3>
+
+  <p>Realitzem diferents assaigs per determinar en quines
+  condicions s'activa el sensor i fins a quin punt
+  el seu comportament és repetible.</p>
+
+  <div class="assaigs-list">
+
+    <article class="assaig">
+      <img src="imatges/assaig-1-distancia.webp"
+           alt="Mesura de la distància d'activació del sensor">
+      <div>
+        <h3 class="orange">Distància d'activació</h3>
+        <p>Determinem a quina distància de la superfície del sensor es detecta la presència de la mà.</p>
+        <ul>
+          <li>Situem la mà a una distància en què el sensor no estigui activat.</li>
+          <li>Apropem-la progressivament, mantenint-la paral·lela a la superfície del sensor.</li>
+          <li>Mesurem amb un regle de plàstic la distància en el moment de l'activació.</li>
+          <li>Comprovem si cal arribar a tocar la superfície perquè el sensor s'activi.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="assaig">
+      <img src="imatges/assaig-2-sensibilitat.webp"
+           alt="Comprovació de la sensibilitat en diferents punts">
+      <div>
+        <h3 class="orange">Distribució de la sensibilitat</h3>
+        <p>Analitzem si el sensor respon de la mateixa manera en diferents punts de la seva superfície.</p>
+        <ul>
+          <li>Apropem un dit al centre i als extrems del sensor.</li>
+          <li>Determinem la distància d'activació en cadascun dels punts.</li>
+          <li>Identifiquem les zones més sensibles i els possibles punts morts.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="assaig">
+      <img src="imatges/assaig-4-separacio.webp"
+         alt="Dos elèctrodes situats a diferents distàncies">
+      <div>
+      <h3 class="orange">Separació entre elèctrodes</h3>
+      <p>Determinem quina separació cal mantenir entre dos elèctrodes per poder activar-los de manera independent.</p>
+      <ul>
+        <li>Connectem dos elèctrodes a entrades diferents de la micro:bit.</li>
+        <li>Apropem un dit a cadascun dels elèctrodes i comprovem si s'activa únicament el que volem.</li>
+        <li>Repetim l'assaig amb diferents separacions entre els elèctrodes.</li>
+        <li>Determinem la separació mínima que permet evitar activacions simultànies no desitjades.</li>
+      </ul>
+    </div>
+  </article>
+
+    <article class="assaig">
+      <img src="imatges/assaig-3-repetibilitat.webp"
+           alt="Activacions successives del sensor tàctil">
+      <div>
+        <h3 class="orange">Repetibilitat</h3>
+        <p>Comprovem si la resposta del sensor es manté estable després de diverses activacions.</p>
+        <ul>
+          <li>Repetim cinc vegades l'assaig de la distància d'activació en les mateixes condicions.</li>
+          <li>Registrem el resultat de cada mesura.</li>
+          <li>Comprovem si el sensor recupera correctament l'estat de repòs en retirar la mà.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="key">Per poder comparar els resultats de diferents
+  prototips, cal realitzar els assaigs en les mateixes condicions,
+  mantenint la mateixa posició de la mà, les connexions
+  i el sistema d'alimentació de la micro:bit.</p>
+
+</section>
+
+<footer class="peu-pagina">
+
+  <div>
+    FABRIQUEM SENSORS!
+
+    <div>
+      Recurs desenvolupat en el marc del projecte
+      <a href="https://projectes.xtec.cat/steamcat/proposteam-2/"
+         target="_blank" rel="noopener"
+         style="display: inline; color: var(--taronja); text-decoration: none;">
+        propoSTEAM</a>
+      del programa STEAMcat.
+    </div>
+  </div>
+
+  <div class="peu-credits">
+
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+       target="_blank" rel="noopener"
+       title="Reconeixement-NoComercial-CompartirIgual 4.0 Internacional">
+
+      <img src="../imatges/Creative Commons BY-NC-SA.png"
+           alt="Creative Commons BY-NC-SA 4.0">
+
+    </a>
+
+    <div class="peu-autoria">
+      <span>Carolina Crespo López</span>
+      <div class="peu-icones">
+        <a href="mailto:ccrespo@xtec.cat" title="ccrespo@xtec.cat">
+          <img src="../imatges/gmail.svg" alt="Gmail">
+        </a>
+        <a href="https://x.com/Tecno_Logics"
+           target="_blank" rel="noopener" title="Perfil a X">
+          <img src="../imatges/x.svg" alt="X">
+        </a>
+        <a href="https://www.linkedin.com/in/carolina-crespo-aa1715273/"
+          target="_blank" rel="noopener" title="Perfil a LinkedIn">
+          <img src="../imatges/linkedin.svg" alt="LinkedIn">
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer> 
+    </main>
+  </div>
+</body>
+</html>
