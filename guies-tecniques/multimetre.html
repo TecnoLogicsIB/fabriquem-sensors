@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesures amb multímetre · Fabriquem sensors!</title>
+  <link rel="stylesheet" href="../css/estil.css">
+  <script src="../js/navegacio.js" defer></script>
+</head>
+
+<body>
+
+  <!-- CAPÇALERA I ÍNDEX: enllaços a les seccions de la mateixa pàgina -->
+  <div class="layout">
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">⚙</span>
+        FABRIQUEM SENSORS!
+      </a>
+      <p class="collection">
+        Guies de construcció i experimentació
+      </p>
+    </div>
+    <nav aria-label="Índex de la guia">
+
+      <p class="nav-title">
+        <a href="#presentacio">MESURES AMB MULTÍMETRE</a>
+      </p>
+
+      <a href="#multimetre">Coneguem el multímetre</a>
+      <a href="#continuitat">Comprovació de continuïtat</a>
+      <a href="#resistencia">Mesura de resistència</a>
+      <a href="#tensio">Mesura de tensió contínua</a>
+      <a href="#capacitat">Mesura de capacitat</a>
+      <a href="#precaucions">Precaucions i errors habituals</a>
+
+      <a class="nav-home" href="../index.html">← Tornar a l'inici</a>
+
+    </nav>
+  </aside>
+
+  <main id="contingut">
+
+<section id="presentacio">
+
+  <header class="hero model-hero">
+    <div class="hero-title">
+      <div>
+        <p class="model-context">GUIES TÈCNIQUES</p>
+        <h1>MESURES AMB MULTÍMETRE</h1>
+        <p class="subtitle">
+          Comprovació i caracterització de sensors DIY
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <p>Abans de connectar un sensor de fabricació pròpia a una placa controladora, és convenient comprovar que funciona tal com esperem. Amb un multímetre podem detectar problemes de connexió, comprovar l'estat dels contactes elèctrics i obtenir informació sobre el comportament del sensor en diferents condicions.</p>
+
+  <p>Aquesta guia mostra com fer les mesures bàsiques amb un multímetre digital i interpretar-ne els resultats. Ens centrarem en els sensors i els circuits de baixa tensió que utilitzem en els nostres projectes, alimentats amb piles, bateries o a través del port USB de l'ordinador.</p>
+
+  <p class="key">
+    No cal fer totes les mesures a tots els sensors. A la guia de cada sensor s'indica quins assaigs són els més adequats per comprovar-ne el funcionament i caracteritzar-lo.
+  </p>
+
+</section>
+
+<section id="multimetre">
+
+  <h2>CONEGUEM EL MULTÍMETRE</h2>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 25px;">
+
+  <div style="flex: 1 1 320px;">
+
+    <p style="margin-top: 0;">
+      El multímetre és un instrument que permet mesurar diferents magnituds elèctriques. Els models digitals disposen d'una pantalla, un selector de funcions i uns connectors per als cables de les puntes de prova.
+    </p>
+
+    <h3 class="orange">Connexió de les puntes de prova</h3>
+
+    <p>Per fer les mesures que treballarem en aquesta guia, connectarem:<br>
+      ▪️ La punta negra al connector <strong>COM</strong>.<br>
+      ▪️ La punta vermella al connector <strong>VΩmA</strong> (o VΩ, segons el model).
+    </p>
+
+
+
+  </div>
+
+  <figure style="flex: 1 1 320px; margin: 0;">
+    <img src="imatges/parts-multimetre.webp"
+         alt="Parts principals d'un multímetre digital"
+         style="width: 100%; max-width: 100%;">
+  </figure>
+
+</div>
+
+</section>
+
+<section id="continuitat">
+
+  <h2>COMPROVACIÓ DE CONTINUÏTAT</h2>
+
+  <p>La comprovació de continuïtat ens permet determinar si existeix una connexió elèctrica entre dos punts. Ens serà especialment útil per comprovar el funcionament dels sensors basats en el contacte elèctric, verificar les connexions i detectar possibles contactes no desitjats.</p>
+
+  <h3 class="orange">Configuració i connexió</h3>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 25px;">
+
+  <div style="flex: 3 1 320px;">
+
+    <p style="margin-top: 0;">Situem el selector del multímetre en la posició de comprovació de continuïtat, habitualment identificada amb el símbol d'un senyal acústic.</p>
+
+    <p>Abans de començar, ajuntem les dues puntes de prova. Si el multímetre està configurat correctament, emetrà un senyal acústic.</p>
+
+    <p>A continuació, posem les puntes de prova en contacte amb els dos terminals del sensor. És indiferent quina punta connectem a cada terminal.</p>
+
+  </div>
+
+  <figure style="flex: 2 1 280px; margin: 0;">
+    <img src="imatges/comprovacio-continuitat.webp"
+         alt="Configuració i comprovació del multímetre en mode continuïtat"
+         style="width: 100%; max-width: 100%;">
+  </figure>
+
+</div>
+
+<p class="key">
+  La comprovació de continuïtat s'ha de fer amb el sensor desconnectat de qualsevol circuit i font d'alimentació.
+</p>
+
+  <h3 class="orange">Interpretació de les lectures</h3>
+
+  <p>En un sensor que funciona com un interruptor, podem observar dues situacions:</p>
+
+  <div class="connection-grid">
+
+  <figure>
+    <img src="imatges/continuitat-obert.webp"
+         alt="Comprovació de continuïtat amb el contacte obert">
+    <figcaption>
+      <strong>Contacte obert</strong><br>
+      No s'emet cap senyal acústic.<br>
+      La pantalla mostra un 1 a l'esquerra o OL, segons el model.
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="imatges/continuitat-tancat.webp"
+         alt="Comprovació de continuïtat amb el contacte tancat">
+    <figcaption>
+      <strong>Contacte tancat</strong><br>
+      S'emet un senyal acústic.<br>
+      La pantalla mostra un valor proper a zero.
+    </figcaption>
+  </figure>
+
+</div>
+
+<p class="key">
+  En els sensors resistius, la comprovació de continuïtat ens permet verificar els cables i les connexions. Per caracteritzar el comportament del sensor, però, cal mesurar-ne la resistència elèctrica.
+</p>
+
+</section>
+
+<section id="resistencia">
+
+  <h2>MESURA DE RESISTÈNCIA</h2>
+
+  <p>La mesura de resistència ens permet determinar l'oposició que presenta un element al pas del corrent elèctric. En els sensors resistius, ens interessa especialment observar com varia aquesta resistència en funció de les condicions a què sotmetem el sensor.</p>
+
+  <h3 class="orange">Configuració i connexió</h3>
+
+  <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 25px;">
+
+    <div style="flex: 3 1 320px;">
+
+      <p style="margin-top: 0;">Situem el selector del multímetre a la zona identificada amb el símbol Ω.</p>
+
+      <p>En els multímetres d'escala manual, cal seleccionar un rang de mesura adequat. Si desconeixem el valor de la resistència, començarem per l'escala més alta i l'anirem reduint progressivament per obtenir una lectura amb més resolució.</p>
+
+      <p>Posem les puntes de prova en contacte amb els dos terminals del sensor. És indiferent quina punta connectem a cada terminal.</p>
+
+    </div>
+
+    <figure style="flex: 2 1 280px; margin: 0;">
+      <img src="imatges/configuracio-resistencia.webp"
+           alt="Configuració del multímetre per mesurar resistència"
+           style="width: 100%; max-width: 100%;">
+    </figure>
+
+  </div>
+
+  <p class="key">
+    La mesura de resistència s'ha de fer amb el sensor desconnectat de qualsevol circuit i font d'alimentació.
+  </p>
+
+  <h3 class="orange">Interpretació de les lectures</h3>
+
+  <p>La resistència elèctrica es mesura en ohms (Ω). En funció del seu valor, també podem expressar-la en quilohms (kΩ) o megaohms (MΩ).</p>
+
+  <p>1 kΩ = 1.000 Ω<br>
+     1 MΩ = 1.000.000 Ω</p>
+
+  <p>En els multímetres d'escala manual, cal tenir en compte l'escala seleccionada per interpretar correctament el valor que apareix a la pantalla.</p>
+
+  <p>Si apareix un 1 a l'esquerra de la pantalla o la indicació OL, pot ser que la resistència superi el rang de mesura seleccionat. En aquest cas, cal seleccionar una escala superior.</p>
+
+  <p class="key">
+    Per caracteritzar un sensor resistiu, farem diverses mesures de resistència en diferents condicions i compararem els valors obtinguts.
+  </p>
+
+</section>
+
+<section id="tensio">
+
+  <h2>MESURA DE TENSIÓ CONTÍNUA</h2>
+
+  <p>La mesura de tensió contínua ens permet comprovar la tensió d'alimentació d'un circuit o la diferència de potencial entre dos dels seus punts. En els nostres sensors, ens serà especialment útil per comprovar com varia la tensió de sortida quan els activem.</p>
+
+  <h3 class="orange">Configuració i connexió</h3>
+
+  <div style="display: flex; flex-wrap: wrap;
+              align-items: flex-start; gap: 25px;">
+
+    <div style="flex: 3 1 320px;">
+      <ol>
+        <li>Connecta la punta negra al connector <strong>COM</strong>.</li>
+        <li>Connecta la punta vermella al connector <strong>VΩ</strong>.</li>
+        <li>Selecciona la funció de tensió contínua (<strong>V⎓</strong>).</li>
+        <li>Si el multímetre no és d'escala automàtica, selecciona una escala superior a la tensió prevista.</li>
+        <li>Connecta les puntes als dos punts del circuit entre els quals vols mesurar la tensió, sense interrompre'l.</li>
+      </ol>
+    </div>
+
+    <figure style="flex: 2 1 280px; margin: 0;">
+      <img src="imatges/configuracio-tensio.webp"
+           alt="Configuració del multímetre per mesurar tensió contínua">
+    </figure>
+
+  </div>
+
+  <p class="key">
+    A diferència de les mesures de continuïtat i resistència, <strong>la mesura de tensió es fa amb el circuit alimentat i el multímetre connectat en paral·lel.</strong> Treballarem únicament amb circuits de baixa tensió,     com els que alimentem amb piles o amb la micro:bit.
+  </p>
+
+  <h3 class="orange">Interpretació de les lectures</h3>
+
+  <p>El valor que apareix a la pantalla indica la diferència de potencial entre els dos punts de mesura, expressada en volts (V) o mil·livolts (mV).
+  </p>
+
+  <ul>
+    <li><strong>Valor positiu:</strong> la punta vermella està connectada a un potencial superior al de la punta negra.</li>
+    <li><strong>Valor negatiu:</strong> la punta vermella està connectada a un potencial inferior al de la punta negra.</li>
+    <li><strong>Valor zero:</strong> no hi ha diferència de potencial apreciable entre els dos punts.</li>
+  </ul>
+
+  <p class="key">
+    En un circuit amb un sensor analògic, podem connectar la punta negra a GND i la vermella al punt de sortida del sensor. D'aquesta manera, podem observar com varia la tensió en diferents condicions d'activació, abans de programar la micro:bit.
+  </p>
+
+</section>
+
+<section id="capacitat">
+
+  <h2>MESURA DE CAPACITAT</h2>
+
+  <p>
+    La mesura de capacitat ens permet comprovar la capacitat
+    elèctrica entre dos elements conductors separats per un
+    material aïllant. En els sensors capacitius, aquesta
+    capacitat pot variar en funció de la distància entre els
+    conductors, de la superfície o del material que els separa.
+  </p>
+
+  <h3 class="orange">Configuració i connexió</h3>
+
+  <div style="display: flex; flex-wrap: wrap;
+              align-items: flex-start; gap: 25px;">
+
+    <div style="flex: 3 1 320px;">
+      <ol>
+        <li>Connecta la punta negra al connector
+            <strong>COM</strong>.</li>
+        <li>Connecta la punta vermella al connector 
+            indicat per a la mesura de capacitat.</li>
+        <li>Selecciona la funció de mesura de capacitat
+            (<strong>F</strong> o símbol del condensador).</li>
+        <li>Si el multímetre no és d'escala automàtica,
+            selecciona una escala adequada.</li>
+        <li>Connecta una punta de prova a cadascun dels
+            dos elements conductors del sensor.</li>
+        <li>Espera que la lectura s'estabilitzi.</li>
+      </ol>
+    </div>
+
+    <figure style="flex: 2 1 280px; margin: 0;">
+      <img src="imatges/configuracio-capacitat.webp"
+           alt="Configuració del multímetre per mesurar capacitat">
+    </figure>
+
+  </div>
+
+  <p class="key">
+    La mesura de capacitat s'ha de fer amb el sensor
+    <strong>desconnectat del circuit i descarregat.</strong>
+    No tots els multímetres disposen d'aquesta funció.
+  </p>
+
+  <h3 class="orange">Interpretació de les lectures</h3>
+
+  <p>
+    La capacitat elèctrica es mesura en farads (F).
+    Com que habitualment treballem amb capacitats molt
+    petites, les lectures s'expressen en:
+  </p>
+
+  <ul>
+    <li><strong>µF:</strong> microfarads.</li>
+    <li><strong>nF:</strong> nanofarads.</li>
+    <li><strong>pF:</strong> picofarads.</li>
+  </ul>
+
+  <p>
+    En un sensor format per dues làmines conductores,
+    podem observar com varia la capacitat quan modifiquem
+    la distància entre elles, la superfície enfrontada
+    o el material aïllant que les separa.
+  </p>
+
+  <p class="key">
+    Els sensors capacitius DIY poden presentar capacitats
+    molt petites, de l'ordre dels picofarads. La resolució
+    del multímetre i la capacitat dels mateixos cables de
+    prova poden dificultar-ne la mesura.
+  </p>
+
+</section>
+
+<section id="precaucions">
+
+  <h2>PRECAUCIONS I ERRORS HABITUALS</h2>
+
+  <p>
+    Una configuració incorrecta del multímetre o una mala
+    connexió de les puntes de prova poden donar lloc a
+    lectures errònies i, fins i tot, malmetre el multímetre
+    o el circuit.
+  </p>
+
+  <h3 class="orange">Abans de mesurar</h3>
+
+  <ul>
+    <li>Comprova que els cables i les puntes de prova
+        estan en bon estat.</li>
+    <li>Verifica que les puntes estan connectades als
+        connectors adequats.</li>
+    <li>Selecciona la funció i l'escala corresponents
+        a la magnitud que vols mesurar.</li>
+    <li>Comprova si el circuit ha d'estar alimentat
+        o desconnectat segons el tipus de mesura.</li>
+  </ul>
+
+  <h3 class="orange">Errors habituals</h3>
+
+  <ul>
+    <li><strong>Confondre la funció de mesura.</strong>
+        Per exemple, seleccionar resistència quan es vol
+        mesurar tensió.</li>
+
+    <li><strong>Utilitzar el connector equivocat.</strong>
+        No utilitzis el connector de mesura de corrent
+        (A o mA) per mesurar tensió, resistència,
+        continuïtat o capacitat.</li>
+
+    <li><strong>Mesurar resistència, continuïtat o capacitat
+        amb el circuit alimentat.</strong>
+        Desconnecta sempre l'alimentació abans de fer
+        aquestes mesures.</li>
+
+    <li><strong>Fer un mal contacte amb les puntes de prova.</strong>
+        Assegura't que toquen correctament les superfícies
+        conductores.</li>
+
+    <li><strong>Tocar les parts metàl·liques de les puntes
+        amb els dits.</strong> El nostre cos pot alterar
+        especialment les mesures de resistència i capacitat.</li>
+
+    <li><strong>Interpretar incorrectament les unitats.</strong>
+        No és el mateix Ω que kΩ, ni pF que nF.</li>
+
+    <li><strong>Anotar la lectura massa aviat.</strong>
+        Espera que el valor de la pantalla s'estabilitzi.</li>
+  </ul>
+
+  <p class="key">
+    En les nostres activitats treballarem exclusivament amb
+    circuits de molt baixa tensió alimentats amb piles,
+    bateries o plaques de control.
+    <strong>No utilitzis el multímetre per fer mesures
+    en endolls ni en instal·lacions connectades a la
+    xarxa elèctrica.</strong>
+  </p>
+
+</section>
+
+<footer class="peu-pagina">
+
+  <div>
+    FABRIQUEM SENSORS!
+
+    <div>
+      Recurs desenvolupat en el marc del projecte
+      <a href="https://projectes.xtec.cat/steamcat/proposteam-2/"
+         target="_blank" rel="noopener"
+         style="display: inline; color: var(--taronja); text-decoration: none;">
+        propoSTEAM</a>
+      del programa STEAMcat.
+    </div>
+  </div>
+
+  <div class="peu-credits">
+
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+       target="_blank" rel="noopener"
+       title="Reconeixement-NoComercial-CompartirIgual 4.0 Internacional">
+
+      <img src="../sensors/imatges/Creative Commons BY-NC-SA.png"
+           alt="Creative Commons BY-NC-SA 4.0">
+
+    </a>
+
+    <div class="peu-autoria">
+      <span>Carolina Crespo López</span>
+      <div class="peu-icones">
+        <a href="mailto:ccrespo@xtec.cat" title="ccrespo@xtec.cat">
+          <img src="../sensors/imatges/gmail.svg" alt="Gmail">
+        </a>
+        <a href="https://x.com/Tecno_Logics"
+           target="_blank" rel="noopener" title="Perfil a X">
+          <img src="../sensors/imatges/x.svg" alt="X">
+        </a>
+        <a href="https://www.linkedin.com/in/carolina-crespo-aa1715273/"
+          target="_blank" rel="noopener" title="Perfil a LinkedIn">
+          <img src="../sensors/imatges/linkedin.svg" alt="LinkedIn">
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer> 
+     
+</main>
+</div>
+</body>
+</html>
