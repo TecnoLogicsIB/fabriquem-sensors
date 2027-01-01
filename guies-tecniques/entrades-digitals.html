@@ -1,0 +1,1207 @@
+<!-- SENSORS DIGITALS -->
+
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensors digitals · Fabriquem sensors!</title>
+  <link rel="stylesheet" href="../css/estil.css">
+  <script src="simulador-digital.js"></script>
+  <script src="../js/navegacio.js" defer></script>
+</head>
+
+<body>
+
+  <!-- CAPÇALERA I ÍNDEX: enllaços a les seccions de la mateixa pàgina -->
+  <div class="layout">
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">⚙</span>
+        FABRIQUEM SENSORS!
+      </a>
+      <p class="collection">
+        Guies de construcció i experimentació
+      </p>
+    </div>
+      <nav aria-label="Índex de la guia">
+  <p class="nav-title">
+    <a href="#presentacio">SENSORS DIGITALS</a>
+  </p>
+
+  <a href="#connexio">Connexió del sensor</a>
+  <a href="#lectura">Lectura digital</a>
+  <a href="#canvis">Detecció de canvis d'estat</a>
+  <a href="#programacio">Propostes de programació</a>
+  <a class="sub" href="#comptador">Comptem activacions</a>
+  <a class="sub" href="#interruptor">Convertim-lo en un interruptor</a>
+  <a class="sub" href="#durada">Mesurem el temps d'activació</a>
+  <a class="sub" href="#alarma">Activem una alarma</a>
+  <a href="#multitasking">Multitasking</a>
+  <a class="nav-home" href="../index.html">← Tornar a l'inici</a>
+</nav>
+    </aside>
+    <main id="contingut">
+
+<section id="presentacio">
+
+<header class="hero model-hero">
+  <div class="hero-title">
+    <div>
+      <p class="model-context">GUIES TÈCNIQUES</p>
+      <h1>SENSORS DIGITALS</h1>
+      <p class="subtitle">Connexió i programació d'entrades digitals</p>
+    </div>
+  </div>
+</header>
+
+  <p>Els nostres sensors digitals estan basats en el contacte elèctric i es comporten com un interruptor que obre o tanca un circuit. Proporcionen informació sobre dos possibles estats: presència o absència, obert o tancat, activat o desactivat... Aquesta informació es representa mitjançant un senyal binari (0 o 1).</p>
+
+</section>
+
+<section id="connexio">
+
+  <h2>CONNEXIÓ DEL SENSOR</h2>
+
+  <p>Aquests sensors disposen de dos terminals de connexió i no tenen polaritat. Tant si utilitzem una micro:bit com qualsevol altra placa controladora, connectarem un dels terminals del sensor a un pin configurat com a entrada digital. Per connectar l'altre terminal tenim dues possibilitats: GND (0 V) o el positiu de l'alimentació (3V en el cas de micro:bit).</p>
+
+<div class="connection-grid">
+
+  <figure>
+    <img src="imatges/connexio-p0-gnd.svg"
+         alt="Sensor connectat entre P0 i GND">
+    <figcaption>Connexió entre P0 i GND</figcaption>
+  </figure>
+
+  <figure>
+    <img src="imatges/connexio-p0-3v.svg"
+         alt="Sensor connectat entre P0 i 3V">
+    <figcaption>Connexió entre P0 i 3V</figcaption>
+  </figure>
+
+</div>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+  <a href="https://makecode.microbit.org/device/pins"
+     target="_blank" rel="noopener">↗ micro:bit pins</a> · Microsoft MakeCode<br>
+</div>
+
+
+<h3 class="orange">Necessitat d'un nivell lògic definit</h3>
+
+<p>Quan el contacte del sensor està tancat, el pin d'entrada queda connectat a GND (0 V) o a 3V, segons el muntatge escollit, i obtenim un valor digital definit (0 o 1).</p>
+
+<p>En canvi, quan el contacte està obert, si no hem configurat adequadament l'entrada, el seu potencial elèctric pot quedar indeterminat. En aquesta situació, que anomenem <strong>entrada flotant</strong>, podem obtenir lectures inestables o errònies.</p>
+
+<p>Per evitar aquest problema, utilitzem una resistència que estableix un nivell lògic definit quan el contacte està obert. Aquesta resistència pot ser de dos tipus: <strong>pull-up</strong>, si connecta l'entrada a 3V, o <strong>pull-down</strong>, si la connecta a GND.</p>
+
+<p class="experimenta">
+  Obre i tanca els contactes dels esquemes següents i observa com varia el valor de l'entrada digital P0.</p>
+
+<div class="connection-grid">
+
+  <!-- SIMULADOR PULL-UP -->
+
+  <figure class="pull-card" data-pull="up">
+
+    <h4>Pull-up</h4>
+
+    <svg viewBox="0 0 230 215" role="img"
+         aria-label="Circuit amb resistència de pull-up">
+
+      <g fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round">
+
+        <!-- Connexions -->
+        <path d="M75 26 H105 M90 26 V49
+                 M90 81 V132 M90 164 V184
+                 M90 106 H173"/>
+
+        <!-- Resistència -->
+        <rect x="81" y="49" width="18" height="32"
+              fill="#EEE4D4"/>
+
+        <!-- Contacte -->
+        <circle cx="90" cy="132" r="3" fill="currentColor"/>
+        <circle cx="90" cy="164" r="3" fill="currentColor"/>
+
+        <path class="contacte-obert"
+              d="M90 164 L71 136"
+              stroke="#FF4F04" stroke-width="2.8"/>
+
+        <path class="contacte-tancat"
+              d="M90 164 V132"
+              stroke="#FF4F04" stroke-width="2.8"/>
+
+        <!-- Punt de connexió -->
+        <circle cx="90" cy="106" r="3.3"
+                fill="#FF4F04" stroke="none"/>
+
+        <!-- GND -->
+        <path d="M76 184 H104
+                 M81 189 H99 M86 194 H94"/>
+
+        <!-- Entrada digital -->
+        <rect x="173" y="92" width="40" height="28"
+              rx="3" fill="#E9ECEF" stroke="#A0A5AC"/>
+
+      </g>
+
+      <g font-size="12" fill="currentColor">
+        <text x="90" y="18" text-anchor="middle"
+              fill="#D44737">3V</text>
+        <text x="109" y="69">R</text>
+        <text x="58" y="149" text-anchor="end">Sensor</text>
+        <text x="193" y="110" text-anchor="middle">P0</text>
+        <text x="90" y="209" text-anchor="middle">GND</text>
+      </g>
+
+    </svg>
+
+    <div aria-live="polite">
+      <div class="estat-contacte">Contacte obert</div>
+      <div class="valor-digital">P0 = 1</div>
+    </div>
+
+    <button type="button" class="boto-contacte">
+      Tanca el contacte
+    </button>
+
+  </figure>
+
+
+  <!-- SIMULADOR PULL-DOWN -->
+
+  <figure class="pull-card" data-pull="down">
+
+    <h4>Pull-down</h4>
+
+    <svg viewBox="0 0 230 215" role="img"
+         aria-label="Circuit amb resistència de pull-down">
+
+      <g fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round">
+
+        <!-- Connexions -->
+        <path d="M75 26 H105 M90 26 V49
+                 M90 81 V132 M90 164 V184
+                 M90 106 H173"/>
+
+        <!-- Resistència -->
+        <rect x="81" y="132" width="18" height="32"
+              fill="#EEE4D4"/>
+
+        <!-- Contacte -->
+        <circle cx="90" cy="49" r="3" fill="currentColor"/>
+        <circle cx="90" cy="81" r="3" fill="currentColor"/>
+
+        <path class="contacte-obert"
+              d="M90 81 L71 53"
+              stroke="#FF4F04" stroke-width="2.8"/>
+
+        <path class="contacte-tancat"
+              d="M90 81 V49"
+              stroke="#FF4F04" stroke-width="2.8"/>
+
+        <!-- Punt de connexió -->
+        <circle cx="90" cy="106" r="3.3"
+                fill="#FF4F04" stroke="none"/>
+
+        <!-- GND -->
+        <path d="M76 184 H104
+                 M81 189 H99 M86 194 H94"/>
+
+        <!-- Entrada digital -->
+        <rect x="173" y="92" width="40" height="28"
+              rx="3" fill="#E9ECEF" stroke="#A0A5AC"/>
+
+      </g>
+
+      <g font-size="12" fill="currentColor">
+        <text x="90" y="18" text-anchor="middle"
+              fill="#D44737">3V</text>
+        <text x="109" y="152">R</text>
+        <text x="58" y="66" text-anchor="end">Sensor</text>
+        <text x="193" y="110" text-anchor="middle">P0</text>
+        <text x="90" y="209" text-anchor="middle">GND</text>
+      </g>
+
+    </svg>
+
+    <div aria-live="polite">
+      <div class="estat-contacte">Contacte obert</div>
+      <div class="valor-digital">P0 = 0</div>
+    </div>
+
+    <button type="button" class="boto-contacte">
+      Tanca el contacte
+    </button>
+
+  </figure>
+</div> <!-- Final del simulador -->
+
+<p class="key">
+  Observa que, quan es tanca el contacte del sensor, el valor digital de P0 passa <strong>d'1 a 0 amb pull-up</strong> i <strong>de 0 a 1 amb pull-down</strong>.
+</p>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+  <a href="https://learn.sparkfun.com/tutorials/pull-up-resistors/all"
+     target="_blank" rel="noopener">↗ Pull-up Resistors</a> · SparkFun<br>
+</div>
+
+
+<h3 class="orange">Resistències internes de la micro:bit</h3>
+
+<p>La micro:bit, com moltes altres plaques programables, disposa de resistències internes de <em>pull-up</em> i 
+<em>pull-down</em> que podem activar mitjançant la programació. Això ens permet simplificar els muntatges, 
+ja que no cal incorporar resistències externes.<br>
+A MakeCode, trobem el bloc de configuració d'aquestes resistències al menú <strong>Avançat</strong> / <span style="color: #B22222;"><strong>Pins</strong></span>. 
+Aquesta configuració es fa una sola vegada, a l'inici del programa.</p>
+
+<div class="makecode-explanation">
+
+  <img class="makecode-img"
+       src="imatges/makecode-pullup.webp"
+       alt="Configuració de la resistència interna del pin P0">
+
+  <p class="key">
+  Seleccionem la resistència interna segons la connexió del sensor:
+  <br>
+  <strong>P0 – GND:</strong> <em>pull-up</em> (amunt)
+  <br>
+  <strong>P0 – 3V:</strong> <em>pull-down</em>
+</p>
+
+</div>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+  <a href="https://makecode.microbit.org/reference/pins/set-pull"
+     target="_blank" rel="noopener">↗ Set Pull</a> · Microsoft MakeCode
+</div>
+
+</section>
+
+<section id="lectura">
+
+  <h2>LECTURA DIGITAL</h2>
+
+  <p>Per conèixer l'estat del sensor, utilitzem el bloc de <strong>lectura digital</strong> de la categoria <strong style="color: #B21E20;">Pins</strong> de MakeCode, que ens retorna un valor numèric (0 o 1) segons el nivell lògic de l'entrada.</p>
+
+  <p>En els exemples de programació següents utilitzarem la connexió entre P0 i GND amb la resistència interna de <em>pull-up</em> activada. 
+Amb aquesta configuració, la lectura digital serà <strong>0 quan el sensor estigui activat (contacte tancat)</strong> i <strong>1 quan estigui desactivat (contacte obert)</strong>.</p>
+
+  <h3 class="orange">Visualitzem la lectura</h3>
+
+  <p>Preparem un programa senzill que mostri contínuament a la pantalla de la micro:bit el valor de la lectura 
+  digital del sensor.</p>
+
+<div class="makecode-explanation">
+
+  <img class="makecode-img"
+       src="imatges/makecode-lectura.webp"
+       alt="Programa de lectura digital del pin P0">
+
+  <div class="lectura-estats">
+
+    <figure>
+      <img src="imatges/microbit-1.webp"
+           alt="Micro:bit mostrant el valor 1">
+      <figcaption>Contacte obert<br>sensor desactivat</figcaption>
+    </figure>
+
+    <figure>
+      <img src="imatges/microbit-0.webp"
+           alt="Micro:bit mostrant el valor 0">
+      <figcaption>Contacte tancat<br>sensor activat</figcaption>
+    </figure>
+
+  </div>
+
+</div>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython</summary>
+
+  <div class="programa-contingut">
+
+<pre><code>from microbit import *
+pin0.set_pull(pin0.PULL_UP)
+while True:
+    display.show(str(pin0.read_digital()))
+    sleep(50)</code></pre>
+
+  </div>
+
+</details>
+
+<h3 class="orange">Interpretem la lectura</h3>
+
+<p>Podem utilitzar una estructura condicional per interpretar el valor de la lectura digital i representar l'estat del sensor. En aquest exemple, mostrem una icona diferent a la pantalla de la micro:bit segons si el contacte està obert o tancat.</p>
+
+<div class="makecode-explanation">
+
+  <img class="makecode-img"
+       src="imatges/makecode-interpretacio.webp"
+       alt="Programa amb una estructura condicional">
+
+  <div class="lectura-estats">
+
+    <figure>
+      <img src="imatges/microbit-2.webp"
+           alt="Micro:bit mostrant una creu">
+      <figcaption>
+        Contacte obert<br>
+        Sensor desactivat
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="imatges/microbit-3.webp"
+           alt="Micro:bit mostrant una marca de verificació">
+      <figcaption>
+        Contacte tancat<br>
+        Sensor activat
+      </figcaption>
+    </figure>
+
+  </div>
+
+</div>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython</summary>
+
+  <div class="programa-contingut">
+
+<pre><code>from microbit import *
+
+pin0.set_pull(pin0.PULL_UP)
+
+while True:
+    if pin0.read_digital() == 0:
+        display.show(Image.YES)
+    else:
+        display.show(Image.NO)
+    sleep(50)</code></pre>
+
+  </div>
+
+</details>
+
+<h3 class="orange">Actuem en funció de la lectura</h3>
+
+<p>Podem utilitzar l'estat del sensor per controlar un actuador mitjançant una sortida digital. En aquest exemple, encenem un LED connectat al pin P1 quan el sensor està activat i l'apaguem quan està desactivat.</p>
+
+<div class="makecode-explanation">
+
+  <img class="makecode-img"
+       src="imatges/makecode-actuacio.webp"
+       alt="Programa amb una estructura condicional">
+
+  <div class="lectura-estats">
+
+    <figure>
+      <img src="imatges/microbit-apagat.webp"
+           alt="led apagat">
+      <figcaption>
+        Contacte obert<br>
+        Sensor desactivat
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="imatges/microbit-ences.webp"
+           alt="led ences">
+      <figcaption>
+        Contacte tancat<br>
+        Sensor activat
+      </figcaption>
+    </figure>
+
+  </div>
+
+</div>
+
+<p class="key nota">
+  Ens els esquemes de connexions no s'ha representat la resistència limitadora de corrent del LED. 
+  En el muntatge real, si no utilitzem un mòdul LED, cal connectar una resistència (per exemple, de 330 Ω) en sèrie amb el LED.</p>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython</summary>
+
+  <div class="programa-contingut">
+
+<pre><code>from microbit import *
+
+pin0.set_pull(pin0.PULL_UP)
+
+while True:
+    if pin0.read_digital() == 0:
+        pin1.write_digital(1)
+    else:
+        pin1.write_digital(0)
+    sleep(50)</code></pre>
+
+  </div>
+
+</details>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+
+  <a href="https://makecode.microbit.org/reference/pins/digital-read-pin"
+     target="_blank" rel="noopener">↗ Digital Read Pin</a> · Microsoft MakeCode<br>
+
+  <a href="https://makecode.microbit.org/reference/pins/digital-write-pin"
+     target="_blank" rel="noopener">↗ Digital Write Pin</a> · Microsoft MakeCode
+</div>
+
+</section>
+
+<section id="canvis">
+  <h2>DETECCIÓ DE CANVIS D'ESTAT</h2>
+
+  <p>En els exemples anteriors hem utilitzat la lectura digital per saber si el sensor està activat o desactivat. En algunes aplicacions, però, ens interessa detectar <strong>el moment en què el sensor canvia estat</strong>. Per exemple, ens pot interessar:</p>
+  <p>&#8226; Comptar les persones que passen per un punt de control.<br>
+  &#8226; Enviar un avís quan s'obre una porta o una finestra.<br>
+  &#8226; Mesurar quant de temps es manté premut un polsador.<br>
+  &#8226; Detectar quan l'aigua en un dipòsit arriba a un nivell determinat.<br>
+  &#8226; Encendre i apagar un llum amb activacions successives d'un sensor.</p> 
+
+<div class="makecode-explanation grafic-explanation">
+
+  <img class="grafic-estats"
+       src="imatges/canvis-estat.svg"
+       alt="Gràfic temporal dels canvis d'estat del sensor">
+
+  <p class="key">
+  Anomenem <strong>flancs</strong> les transicions entre els dos valors d'un senyal digital:<br>
+  &#8226; <strong>Flanc descendent:</strong> pas d'1 a 0 - activació del sensor (amb pull-up).<br>
+  &#8226; <strong>Flanc ascendent:</strong> pas de 0 a 1 - desactivació del sensor (amb pull-up).
+</p>
+</div>
+
+<h3 class="orange">Comparem dues lectures consecutives</h3>
+
+<p>Per detectar un canvi d'estat necessitem comparar dues lectures consecutives del sensor. Per fer-ho, utilitzarem dues variables:<br>
+&#8226; <span style="color: #B22222;"><strong>lecturaActual</strong></span>: valor que acabem de llegir.<br>
+&#8226; <span style="color: #B22222;"><strong>lecturaAnterior</strong></span>: valor de la lectura anterior.</p>
+
+<p>En comparar aquests dos valors podem saber si el sensor 
+ha canviat d'estat.</p>
+
+<table class="taula-estats">
+  <thead>
+    <tr>
+      <th><span style="color: #B22222;"><strong>lecturaActual</strong></span></th>
+      <th><span style="color: #B22222;"><strong>lecturaAnterior</strong></span></th>
+      <th>Què ha passat?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>1</td>
+      <td>Continua desactivat</td>
+    </tr>
+    <tr class="canvi">
+      <td>0</td>
+      <td>1</td>
+      <td>S'activa</td>
+    </tr>
+    <tr>
+      <td>0</td>
+      <td>0</td>
+      <td>Continua activat</td>
+    </tr>
+    <tr class="canvi">
+      <td>1</td>
+      <td>0</td>
+      <td>Es desactiva</td>
+    </tr>
+  </tbody>
+</table>
+
+<a href="https://makecode.microbit.org/_eii84xf8q6V6"
+   target="_blank" rel="noopener">
+  <img class="makecode-comentat"
+       src="imatges/makecode-estats.webp"
+       alt="Programa comentat de detecció de canvis d'estat"
+       title="Clica per recuperar el programa a MakeCode">
+</a>
+
+<p class="makecode-peu">
+  Clica la imatge per recuperar el programa a MakeCode.
+</p>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython</summary>
+
+  <div class="programa-contingut">
+
+<pre><code>from microbit import *
+
+pin0.set_pull(pin0.PULL_UP)
+lecturaAnterior = pin0.read_digital()
+
+while True:
+    lecturaActual = pin0.read_digital()
+
+    # Detectem si la lectura ha canviat
+    if lecturaActual != lecturaAnterior:
+
+        # Interpretem el nou estat del sensor
+        if lecturaActual == 0:
+            display.show(Image.YES)
+        else:
+            display.show(Image.NO)
+
+    # Preparem la comparació següent
+    lecturaAnterior = lecturaActual
+    sleep(20)</code></pre>
+
+  </div>
+
+</details>
+
+  <h3 class="orange">Millorem la fiabilitat de les lectures</h3>
+
+  <p>En els sensors de contacte elèctric, especialment en els de construcció pròpia, els contactes poden unir-se i separar-se diverses vegades abans d'estabilitzar-se. Aquest fenomen, conegut com a <strong>rebot</strong>, pot generar diversos canvis en el senyal elèctric, encara que només hàgim activat el sensor una vegada.</p>
+
+<div class="makecode-explanation grafic-explanation">
+  <img class="grafic-estats"
+       src="imatges/grafic-rebots.webp"
+       alt="estratègia de programació">
+</div>
+
+<p>Una estratègia senzilla per <strong>reduir els efectes dels rebots</strong> consisteix a introduir una petita pausa per permetre que els contactes s'estabilitzin abans de tornar a llegir el sensor:</p>
+
+<img src="imatges/makecode-rebots.webp">
+
+<p><br><a href="https://makecode.microbit.org/_Eei3fdVfkgro" target="_blank" rel="noopener" style="color: #FF4F04; text-decoration: none;">
+↗ Recupera el programa anterior amb l'estratègia antirebots incorporada.</a></p>
+
+<p class="key">
+  Un interval de <strong>30 ms</strong> acostuma a ser suficient, però cal comprovar-ho experimentalment amb cada sensor i ajustar-ne la durada si és necessari.
+</p>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython amb estratègia antirebots</summary>
+
+  <div class="programa-contingut">
+
+<pre><code>from microbit import *
+
+pin0.set_pull(pin0.PULL_UP)
+lecturaAnterior = pin0.read_digital()
+
+while True:
+    lecturaActual = pin0.read_digital()
+
+    # Estratègia antirebots
+    if lecturaActual != lecturaAnterior:
+        sleep(30)
+        lecturaActual = pin0.read_digital()
+
+    # Validem el canvi d'estat
+    if lecturaActual != lecturaAnterior:
+        if lecturaActual == 0:
+            display.show(Image.YES)
+        else:
+            display.show(Image.NO)
+
+    # Preparem la comparació següent
+    lecturaAnterior = lecturaActual
+    sleep(20)</code></pre>
+
+  </div>
+
+</details>
+
+
+<section id="programacio">
+
+  <h2>PROPOSTES DE PROGRAMACIÓ</h2>
+
+  <p>A partir de la lectura digital i la detecció dels canvis d'estat podem programar comportaments molt diversos. 
+  A continuació es presenten alguns exemples que podem adaptar a les necessitats dels nostres projectes.</p>
+
+  <h3 id="comptador" class="orange">Comptem activacions</h3>
+
+  <p>En algunes aplicacions ens interessa comptar quantes vegades s'activa un sensor. Cada vegada que detectem 
+  una activació (canvi de senyal 1 a 0), incrementem el valor d'una variable que anomenarem <strong style="color: #ED003C;">comptador</strong>.</p>
+
+<div class="programa-contingut">
+<a href="https://makecode.microbit.org/_UHD6MHbHv5tD" target="_blank" rel="noopener">
+  <img class="makecode-comentat"
+       src="imatges/makecode-comptador.webp"
+       alt="Programa comentat de comptador de canvis d'estat"
+       title="Clica per recuperar el programa a MakeCode">
+</a>
+<p class="makecode-peu">
+  Clica la imatge per recuperar el programa a MakeCode.
+</p>
+</div>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython</summary>
+
+  <div class="programa-contingut">
+
+<pre><code>from microbit import *
+
+pin0.set_pull(pin0.PULL_UP)
+lecturaAnterior = pin0.read_digital()
+comptador = 0
+
+while True:
+    lecturaActual = pin0.read_digital()
+
+    # Detectem una activació del sensor
+    if lecturaAnterior == 1 and lecturaActual == 0:
+
+        # Estratègia antirebots
+        sleep(30)
+        lecturaActual = pin0.read_digital()
+
+        # Validem l'activació
+        if lecturaActual == 0:
+            comptador += 1
+
+            if comptador &lt; 10:
+                display.show(str(comptador))
+            else:
+                display.scroll(str(comptador))
+
+    # Preparem la comparació següent
+    lecturaAnterior = lecturaActual
+    sleep(20)</code></pre>
+
+  </div>
+
+</details>
+
+<p class="experimenta">
+  <strong style="color: #FF4F04;">Repte d'ampliació</strong>. Modifica el programa perquè, en prémer el botó A de la micro:bit, el comptador torni a zero i es mostri el nou valor a la pantalla.
+</p>
+
+<div class="recursos">
+  <strong>Projectes relacionats</strong>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/counter/"
+     target="_blank" rel="noopener">↗ Comptador</a> · microbit.org<br>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/step-counter/"
+     target="_blank" rel="noopener">↗ Comptador de passes</a> · microbit.org
+</div>
+
+<h3 id="interruptor" class="orange">Convertim-lo en un interruptor</h3>
+
+<p>Podem utilitzar activacions successives d'un sensor per encendre i apagar un dispositiu. En aquest exemple, utilitzem una variable booleana, <strong style="color: #ED003C;">estatLED</strong>, per recordar l'estat d'un LED connectat al pin P1. Cada vegada que detectem una activació del sensor, invertim el valor d'aquesta variable.</p>
+
+<p style="font-size: 14px; font-style: italic; color: #666666;">
+  Una variable booleana només pot tenir dos valors: cert o fals.</p>
+
+<p><strong>Principi de funcionament:</strong></p>
+
+<div class="makecode-explanation grafic-explanation">
+  <img class="grafic-estats"
+       src="imatges/grafic-interruptor.webp"
+       alt="estratègia de programació">
+</div>
+
+<a href="https://makecode.microbit.org/_LXqJ1WKKDcWj" target="_blank" rel="noopener">
+  <img class="makecode-comentat"
+       src="imatges/makecode-interruptor.webp"
+       alt="Programa comentat de polsador com a interruptor"
+       title="Clica per recuperar el programa a MakeCode"></a>
+<p class="makecode-peu">
+  Clica la imatge per recuperar el programa a MakeCode.
+</p>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython</summary>
+
+  <div class="programa-contingut">
+
+<pre><code>from microbit import *
+
+pin0.set_pull(pin0.PULL_UP)
+lecturaAnterior = pin0.read_digital()
+
+# Inicialment el LED està apagat
+estatLed = False
+pin1.write_digital(0)
+
+while True:
+    lecturaActual = pin0.read_digital()
+
+    # Detectem una nova activació
+    if lecturaAnterior == 1 and lecturaActual == 0:
+
+        # Estratègia antirebots
+        sleep(30)
+        lecturaActual = pin0.read_digital()
+
+        if lecturaActual == 0:
+
+            # Invertim l'estat del LED
+            estatLed = not estatLed
+
+            if estatLed:
+                pin1.write_digital(1)
+            else:
+                pin1.write_digital(0)
+
+    # Preparem la comparació següent
+    lecturaAnterior = lecturaActual
+    sleep(20)</code></pre>
+
+  </div>
+
+</details>
+
+<p class="experimenta">
+  <strong style="color: #FF4F04;">Repte d'ampliació</strong>. Modifica el programa perquè, independentment de l'estat del sensor, en prémer el botó A de la micro:bit, el LED s'apagui si està encès.</p>
+
+<div class="recursos">
+  <strong>Projectes relacionats</strong>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/clap-lights/"
+     target="_blank" rel="noopener">↗ Aplaudeix els llums</a> · microbit.org<br>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/candle/"
+     target="_blank" rel="noopener">↗ Espelma</a> · microbit.org
+</div>
+
+<h3 id="durada" class="orange">Mesurem el temps d'activació</h3>
+
+<p>En algunes aplicacions ens interessa saber quant de temps un sensor es manté activat. Per exemple, per determinar el temps d'ocupació d'un espai, el temps que una porta es manté oberta, o el que triga un dipòsit en omplir-se.</p>
+
+<p>MakeCode disposa del bloc <strong>temps d'execució</strong>, de la categoria <strong style="color: #D400D4;">Entrada</strong>, que ens permet obtenir el temps transcorregut, en mil·lisegons, des que s'ha iniciat l'execució del programa.</p>
+<p><strong>Principi de funcionament:</strong></p>
+
+<div class="makecode-explanation grafic-explanation">
+  <img class="grafic-estats"
+       src="imatges/grafic-durada.webp"
+       alt="estratègia de programació">
+</div>
+
+<a href="https://makecode.microbit.org/_6hmFD1T4udwg" target="_blank" rel="noopener">
+  <img class="makecode-comentat"
+       src="imatges/makecode-durada.webp"
+       alt="Programa comentat de càlcul de durada de l'activació"
+       title="Clica per recuperar el programa a MakeCode"></a>
+<p class="makecode-peu">
+  Clica la imatge per recuperar el programa a MakeCode.
+</p>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython</summary>
+
+  <div class="programa-contingut">
+
+<pre><code>from microbit import *
+
+pin0.set_pull(pin0.PULL_UP)
+lecturaAnterior = pin0.read_digital()
+tempsInici = running_time()
+
+while True:
+    lecturaActual = pin0.read_digital()
+
+    # Estratègia antirebots
+    if lecturaActual != lecturaAnterior:
+        sleep(30)
+        lecturaActual = pin0.read_digital()
+
+    # Validem el canvi d'estat
+    if lecturaActual != lecturaAnterior:
+
+        if lecturaActual == 0:
+            # El sensor s'ha activat
+            tempsInici = running_time()
+
+        else:
+            # El sensor s'ha desactivat
+            durada = running_time() - tempsInici
+            display.scroll(str(durada))
+
+    # Preparem la comparació següent
+    lecturaAnterior = lecturaActual
+    sleep(20)</code></pre>
+
+  </div>
+
+</details>
+
+<p class="experimenta">
+  <strong style="color: #FF4F04;">Repte d'ampliació</strong>. Modifica el programa perquè la durada de l'activació 
+  del sensor es mostri en segons.</p>
+
+<div class="recursos">
+  <strong>Projectes relacionats</strong>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/touch-timer/"
+     target="_blank" rel="noopener">↗ Temporitzador tàctil</a> · microbit.org<br>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/energy-light-timer/"
+     target="_blank" rel="noopener">↗ Temporitzador d'energia de la llum</a> · microbit.org
+</div>
+
+<h3 id="alarma" class="orange">Activem una alarma</h3>
+
+<p>En algunes aplicacions, que el sensor es mantingui activat durant massa temps pot ser indicatiu d'una situació anòmala. Programem un sistema d'alarma que s'activi quan el sensor es mantingui activat durant un temps superior a un llindar que haurem establert prèviament. L'alarma es desactivarà quan el sensor torni al seu estat de repòs.</p>
+
+<p>En aquest cas no esperem que el sensor es desactivi per calcular la durada, sinó que comprovem contínuament el temps transcorregut mentre es manté activat.<br>
+Utilitzarem un LED connectat al pin P1 com a indicador d'alarma i establirem un llindar de 5 segons (5.000 ms).</p>
+
+<a href="https://makecode.microbit.org/_FjcRbXc0dHK1" target="_blank" rel="noopener">
+  <img class="makecode-comentat"
+       src="imatges/makecode-alarma.webp"
+       alt="Programa comentat de càlcul de durada de l'activació"
+       title="Clica per recuperar el programa a MakeCode"></a>
+<p class="makecode-peu">
+  Clica la imatge per recuperar el programa a MakeCode.
+</p>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython</summary>
+
+  <div class="programa-contingut">
+
+<pre><code>from microbit import *
+
+pin0.set_pull(pin0.PULL_UP)
+lecturaAnterior = pin0.read_digital()
+tempsInici = running_time()
+llindar = 5000
+
+# Inicialment l'alarma està apagada
+pin1.write_digital(0)
+
+while True:
+    lecturaActual = pin0.read_digital()
+
+    # Estratègia antirebots
+    if lecturaActual != lecturaAnterior:
+        sleep(30)
+        lecturaActual = pin0.read_digital()
+
+    # Si el sensor s'ha activat, iniciem la temporització
+    if lecturaAnterior == 1 and lecturaActual == 0:
+        tempsInici = running_time()
+
+    # Comprovem si s'ha assolit el temps llindar
+    if lecturaActual == 0:
+        if running_time() - tempsInici >= llindar:
+            pin1.write_digital(1)
+    else:
+        # Si el sensor es desactiva, apaguem l'alarma
+        pin1.write_digital(0)
+
+    lecturaAnterior = lecturaActual
+    sleep(20)</code></pre>
+
+  </div>
+
+</details>
+
+<p class="experimenta">
+  <strong style="color: #FF4F04;">Repte d'ampliació</strong><br>
+  Modifica el programa perquè, un cop activada l'alarma, 
+  aquesta es mantingui activa encara que el sensor es 
+  desactivi. Per apagar l'alarma caldrà prémer el botó A 
+  de la micro:bit, sempre que el sensor estigui desactivat.
+</p>
+
+<div class="recursos">
+  <strong>Projectes relacionats</strong>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/pressure-switch-alarm/"
+     target="_blank" rel="noopener">↗ Alarma per detector de pressió</a> · microbit.org<br>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/door-alarm/"
+     target="_blank" rel="noopener">↗ Sensor de porta oberta amb avís</a> · microbit.org<br>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/light-alarm/"
+     target="_blank" rel="noopener">↗ Alarma de llum</a> · microbit.org
+</div>
+
+</section>
+
+<section id="multitasking">
+
+  <h2>MULTITASKING</h2>
+
+  <p>El <strong>multitasking</strong> es refereix a la capacitat d'un sistema d'executar diverses tasques de manera concurrent, alternant-ne l'execució de manera que sembli que s'executen en paral·lel.<br>
+En MakeCode podem aprofitar aquesta capacitat utilitzant diversos blocs <strong>per sempre</strong>, que ens permeten gestionar diferents sensors i actuadors sense haver d'esperar que finalitzi una tasca per executar-ne una altra.</p>
+
+
+
+<div style="display: flex; align-items: flex-start; flex-wrap: wrap; gap: 30px;">
+<div style="flex: 1 1 300px;">
+<h3 class="orange">Gestionem dos sensors de manera independent</h3>
+
+    <p>Connectem dos sensors als pins P0 i P1 de la micro:bit. Utilitzarem dos blocs <strong>per sempre</strong>, un per gestionar cadascun. Cada vegada que activem un sensor, farem parpellejar deu vegades un LED de la matriu:<br>
+▪️Sensor P0: LED de coordenades (0, 0).<br>
+▪️Sensor P1: LED de coordenades (4, 4).</p>
+
+<p class="key">
+  Per comprovar el funcionament del programa, activa un dels sensors i, mentre el LED corresponent encara està parpellejant, activa l'altre sensor. Observa si els dos LED parpellegen simultàniament.
+</p>
+
+  </div>
+
+<figure style="width: 220px; max-width: 100%; margin: 30px 0 15px 0;">
+  <img src="imatges/coordenades-led.svg"
+       alt="Coordenades dels LED de la micro:bit"
+       style="width: 100%; height: auto; margin: 0;">
+
+  <figcaption style="font-size: 0.8em; color: #666; text-align: center; margin-top: 0;">
+  Coordenades dels LED de la micro:bit
+  </figcaption>
+</figure>
+
+</div>
+
+<a href="https://makecode.microbit.org/_9wYdeR60R5T7" target="_blank" rel="noopener">
+  <img class="makecode-comentat"
+       src="imatges/makecode-sensors-independents.webp"
+       alt="Programa comentat de sensors independents"
+       title="Clica per recuperar el programa a MakeCode"></a>
+<p class="makecode-peu">
+  Clica la imatge per recuperar el programa a MakeCode.
+</p>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython</summary>
+
+  <div class="programa-contingut">
+
+    <p>En MicroPython gestionem les dues tasques dins d'un únic
+    bucle, utilitzant temporitzacions independents per evitar
+    que una seqüència de flaixos bloquegi l'altra.</p>
+
+<pre><code>from microbit import *
+
+sensors = [pin0, pin1]
+coordenades = [(0, 0), (4, 4)]
+
+for sensor in sensors:
+    sensor.set_pull(sensor.PULL_UP)
+
+lecturaAnterior = [pin0.read_digital(), pin1.read_digital()]
+tempsCanvi = [None, None]
+iniciFlaixos = [None, None]
+
+while True:
+    ara = running_time()
+
+    # Gestionem cadascun dels dos sensors
+    for i in range(2):
+        x, y = coordenades[i]
+
+        if iniciFlaixos[i] is None:
+            lecturaActual = sensors[i].read_digital()
+
+            # Estratègia antirebots no bloquejant
+            if tempsCanvi[i] is None:
+                if lecturaActual != lecturaAnterior[i]:
+                    tempsCanvi[i] = ara
+
+            elif ara - tempsCanvi[i] >= 30:
+
+                # Validem una nova activació
+                if lecturaAnterior[i] == 1 and lecturaActual == 0:
+                    iniciFlaixos[i] = ara
+
+                lecturaAnterior[i] = lecturaActual
+                tempsCanvi[i] = None
+
+        # Gestionem la seqüència de flaixos
+        if iniciFlaixos[i] is not None:
+            temps = ara - iniciFlaixos[i]
+
+            if temps &lt; 4000:
+                if (temps // 200) % 2 == 0:
+                    display.set_pixel(x, y, 9)
+                else:
+                    display.set_pixel(x, y, 0)
+            else:
+                display.set_pixel(x, y, 0)
+                iniciFlaixos[i] = None
+
+    sleep(5)</code></pre>
+
+  </div>
+
+</details>
+
+<h3 class="orange">Gestionem les accions pendents</h3>
+
+<p>En el programa anterior, mentre un LED està parpellejant, no es
+detecten noves activacions del sensor corresponent.</p>
+
+<p>Per evitar aquesta limitació, podem <strong>separar la detecció
+de les activacions del sensor de l'execució de les accions.</strong></p>
+
+<p>Treballarem amb un únic sensor connectat al pin P0 i utilitzarem
+dos blocs <strong>per sempre</strong>:<br>
+▪ El primer detecta les activacions del sensor i les comptabilitza
+mitjançant la variable <strong style="color: #ED003C;">pendents</strong>.<br>
+▪ El segon executa les seqüències de deu flaixos pendents,
+escollint aleatòriament un LED de la matriu per a cada seqüència.</p>
+
+<p class="key">
+  Per comprovar el funcionament del programa, activa diverses vegades
+  el sensor mentre s'està executant una seqüència de flaixos.
+  Observa si totes les activacions generen la seqüència corresponent.
+</p>
+
+<div class="programa-contingut">
+
+  <a href="https://makecode.microbit.org/_0J0Mgoh6vLTF" target="_blank" rel="noopener">
+    <img class="makecode-comentat"
+         src="imatges/makecode-tasques-pendents.webp"
+         alt="Programa comentat de gestió de les accions pendents"
+         title="Clica per recuperar el programa a MakeCode">
+  </a>
+
+  <p class="makecode-peu">
+    Clica la imatge per recuperar el programa a MakeCode.
+  </p>
+
+</div>
+
+<details class="programa-desplegable">
+
+  <summary>Versió en MicroPython</summary>
+
+  <div class="programa-contingut">
+
+    <p>Utilitzem temporitzacions no bloquejants per continuar
+    detectant les activacions del sensor mentre s'executen
+    les seqüències de flaixos pendents.</p>
+
+<pre><code>from microbit import *
+from random import randint
+
+pin0.set_pull(pin0.PULL_UP)
+lecturaAnterior = pin0.read_digital()
+
+pendents = 0
+tempsCanvi = None
+iniciFlaixos = None
+
+while True:
+    ara = running_time()
+    lecturaActual = pin0.read_digital()
+
+    # TASCA 1: Detectem i comptabilitzem les activacions
+
+    # Estratègia antirebots no bloquejant
+    if tempsCanvi is None:
+        if lecturaActual != lecturaAnterior:
+            tempsCanvi = ara
+
+    elif ara - tempsCanvi >= 30:
+
+        # Validem una nova activació
+        if lecturaAnterior == 1 and lecturaActual == 0:
+            pendents += 1
+
+        lecturaAnterior = lecturaActual
+        tempsCanvi = None
+
+    # TASCA 2: Executem les accions pendents
+
+    # Iniciem una seqüència si no n'hi ha cap en curs
+    if iniciFlaixos is None and pendents > 0:
+        pendents -= 1
+        x = randint(0, 4)
+        y = randint(0, 4)
+        iniciFlaixos = ara
+
+    # Gestionem els deu flaixos sense bloquejar el programa
+    if iniciFlaixos is not None:
+        temps = ara - iniciFlaixos
+
+        if temps &lt; 4000:
+            if (temps // 200) % 2 == 0:
+                display.set_pixel(x, y, 9)
+            else:
+                display.set_pixel(x, y, 0)
+        else:
+            display.set_pixel(x, y, 0)
+            iniciFlaixos = None
+
+    sleep(5)</code></pre>
+
+  </div>
+
+</details>
+
+
+</section>
+
+
+
+<footer class="peu-pagina">
+
+  <div>
+    FABRIQUEM SENSORS!
+
+    <div>
+      Recurs desenvolupat en el marc del projecte
+      <a href="https://projectes.xtec.cat/steamcat/proposteam-2/"
+         target="_blank" rel="noopener"
+         style="display: inline; color: var(--taronja); text-decoration: none;">
+        propoSTEAM</a>
+      del programa STEAMcat.
+    </div>
+  </div>
+
+  <div class="peu-credits">
+
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+       target="_blank" rel="noopener"
+       title="Reconeixement-NoComercial-CompartirIgual 4.0 Internacional">
+
+      <img src="../sensors/imatges/Creative Commons BY-NC-SA.png"
+           alt="Creative Commons BY-NC-SA 4.0">
+
+    </a>
+
+    <div class="peu-autoria">
+      <span>Carolina Crespo López</span>
+      <div class="peu-icones">
+        <a href="mailto:ccrespo@xtec.cat" title="ccrespo@xtec.cat">
+          <img src="../sensors/imatges/gmail.svg" alt="Gmail">
+        </a>
+        <a href="https://x.com/Tecno_Logics"
+           target="_blank" rel="noopener" title="Perfil a X">
+          <img src="../sensors/imatges/x.svg" alt="X">
+        </a>
+        <a href="https://www.linkedin.com/in/carolina-crespo-aa1715273/"
+          target="_blank" rel="noopener" title="Perfil a LinkedIn">
+          <img src="../sensors/imatges/linkedin.svg" alt="LinkedIn">
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer> 
+     
+</main>
+<script src="simulador-digital.js"></script>
+</body>
+</html>

@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensors resistius · Fabriquem sensors!</title>
+  <link rel="stylesheet" href="../css/estil.css">
+</head>
+<script src="simulador-analogic.js" defer></script>
+<script src="../js/navegacio.js" defer></script>
+<body>
+  <!-- CAPÇALERA I ÍNDEX: enllaços a les seccions de la mateixa pàgina -->
+  <div class="layout">
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">⚙</span>
+        FABRIQUEM SENSORS!
+      </a>
+      <p class="collection">
+        Guies de construcció i experimentació
+      </p>
+    </div>
+      <nav aria-label="Índex de la guia">
+
+  <p class="nav-title">
+    <a href="#presentacio">SENSORS RESISTIUS</a>
+  </p>
+
+  <a href="#connexio">Connexió del sensor</a>
+  <a href="#lectura">Lectura analògica</a>
+
+  <a href="#programacio">Propostes de programació</a>
+  <a class="sub" href="#llindar">Activem una alarma</a>
+  <a class="sub" href="#nivells">Diferenciem diversos nivells</a>
+  <a class="sub" href="#actuacio">Regulem un actuador</a>
+
+  <a href="#fiabilitat">Millorem la fiablitat del sensor</a>
+
+  <a href="#registre">Registre de dades</a>
+  <a href="#calibratge">Calibratge</a>
+
+<a class="nav-home" href="../index.html">← Tornar a l'inici</a>
+
+</nav>
+    </aside>
+    <main id="contingut">
+
+<section id="presentacio">
+
+  <header class="hero model-hero">
+    <div class="hero-title">
+      <div>
+        <p class="model-context">GUIES TÈCNIQUES</p>
+        <h1>SENSORS RESISTIUS</h1>
+        <p class="subtitle">
+          Connexió i programació d'entrades analògiques
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <p>Els sensors resistius es basen en la variació de la resistència elèctrica en funció de la magnitud que
+    volem detectar o mesurar. Mitjançant un circuit adequat, podem transformar aquesta variació de resistència en una variació de tensió que la micro:bit pot llegir a través d'una entrada analògica.</p>
+
+</section>
+
+<section id="connexio">
+
+  <h2>CONNEXIÓ DEL SENSOR</h2>
+
+  <p>Els nostres sensors resistius disposen de dos terminals de connexió. Per obtenir informació sobre la seva resistència elèctrica, utilitzarem un pin de la micro:bit configurat com a entrada analògica (P0 en els nostres exemples).<br>
+Per connectar l'altre terminal tenim dues possibilitats: GND (0 V) o el positiu de l'alimentació (3V en el cas de micro:bit).</p>
+
+<div class="connection-grid">
+
+  <figure>
+    <img src="imatges/res-connexio-1.webp"
+         alt="Sensor connectat entre P0 i GND">
+    <figcaption>Connexió entre P0 i GND</figcaption>
+  </figure>
+
+  <figure>
+    <img src="imatges/res-connexio-2.webp"
+         alt="Sensor connectat entre P0 i 3V">
+    <figcaption>Connexió entre P0 i 3V</figcaption>
+  </figure>
+
+</div>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+  <a href="https://makecode.microbit.org/device/pins"
+     target="_blank" rel="noopener">↗ micro:bit pins</a> · Microsoft MakeCode<br>
+</div>
+
+
+<h3 class="orange">Necessitat d'un divisor de tensió</h3>
+
+  <p>Les entrades analògiques de la micro:bit ens permeten llegir valors de tensió, però no directament de resistència. Per tant, necessitem un circuit que transformi les variacions de resistència del sensor en variacions de tensió.</p>
+
+  <p>Les connexions directes poden proporcionar lectures poc estables o que no aprofitin adequadament el rang de valors disponibles. Podem millorar el comportament del sensor utilitzant una resistència addicional que,  juntament amb la resistència del sensor, formi un <strong>divisor de tensió</strong>.</p>
+
+<p>Segons la posició de la resistència fixa en el divisor de tensió, tenim dues possibilitats:<br>
+<strong>Pull-up</strong>: connectem la resistència entre el pin d'entrada i el positiu de l'alimentació (3V), i el sensor entre el pin d'entrada i GND.<br>
+<strong>Pull-down</strong>: connectem la resistència entre el pin d'entrada i GND, i el sensor entre el pin d'entrada i 3V.</p>
+
+<p class="experimenta">
+  Modifica el valor de la resistència del sensor i observa com varia la tensió a l'entrada P0 en cadascun dels circuits.</p>
+
+<!-- SIMULADOR -->
+
+<div id="simulador-divisor">
+
+  <div class="connection-grid">
+
+    <!-- CIRCUIT PULL-UP -->
+
+    <figure class="pull-card">
+
+      <h4>Pull-up</h4>
+
+      <svg viewBox="0 0 230 225" role="img"
+           aria-label="Divisor de tensió amb pull-up">
+
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round">
+
+          <!-- Connexions -->
+          <path d="M75 26 H105 M90 26 V46
+                   M90 84 V132 M90 170 V194
+                   M90 108 H173"/>
+
+          <!-- Resistència fixa -->
+          <rect x="81" y="46" width="18" height="38"
+                fill="#EEE4D4"/>
+
+          <!-- Sensor -->
+          <rect x="81" y="132" width="18" height="38"
+                fill="#EEE4D4"/>
+
+          <path d="M69 179 L110 123
+                   M99 125 L110 123 L108 134"
+                stroke="#FF4F04" stroke-width="2.5"/>
+
+          <!-- Punt de connexió -->
+          <circle cx="90" cy="108" r="3.3"
+                  fill="#FF4F04" stroke="none"/>
+
+          <!-- GND -->
+          <path d="M76 194 H104
+                   M81 199 H99 M86 204 H94"/>
+
+          <!-- Entrada analògica -->
+          <rect x="173" y="94" width="40" height="28"
+                rx="3" fill="#E9ECEF" stroke="#A0A5AC"/>
+
+        </g>
+
+        <g font-size="12" fill="currentColor">
+
+          <text x="90" y="18" text-anchor="middle"
+                fill="#D44737">3V</text>
+
+          <text x="114" y="68">12 kΩ</text>
+
+          <text x="61" y="155"
+                text-anchor="end">Sensor</text>
+
+          <text id="resistencia-up" x="114" y="155"
+                fill="#FF4F04">12 kΩ</text>
+
+          <text x="193" y="112"
+                text-anchor="middle">P0</text>
+
+          <text x="90" y="220"
+                text-anchor="middle">GND</text>
+
+        </g>
+
+      </svg>
+
+      <div class="estat-contacte">Tensió a P0</div>
+
+      <div id="tensio-up" class="valor-digital">
+        1,50 V
+      </div>
+
+    </figure>
+
+
+    <!-- CIRCUIT PULL-DOWN -->
+
+    <figure class="pull-card">
+
+      <h4>Pull-down</h4>
+
+      <svg viewBox="0 0 230 225" role="img"
+           aria-label="Divisor de tensió amb pull-down">
+
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round">
+
+          <!-- Connexions -->
+          <path d="M75 26 H105 M90 26 V46
+                   M90 84 V132 M90 170 V194
+                   M90 108 H173"/>
+
+          <!-- Sensor -->
+          <rect x="81" y="46" width="18" height="38"
+                fill="#EEE4D4"/>
+
+          <path d="M69 93 L110 37
+                   M99 39 L110 37 L108 48"
+                stroke="#FF4F04" stroke-width="2.5"/>
+
+          <!-- Resistència fixa -->
+          <rect x="81" y="132" width="18" height="38"
+                fill="#EEE4D4"/>
+
+          <!-- Punt de connexió -->
+          <circle cx="90" cy="108" r="3.3"
+                  fill="#FF4F04" stroke="none"/>
+
+          <!-- GND -->
+          <path d="M76 194 H104
+                   M81 199 H99 M86 204 H94"/>
+
+          <!-- Entrada analògica -->
+          <rect x="173" y="94" width="40" height="28"
+                rx="3" fill="#E9ECEF" stroke="#A0A5AC"/>
+
+        </g>
+
+        <g font-size="12" fill="currentColor">
+
+          <text x="90" y="18" text-anchor="middle"
+                fill="#D44737">3V</text>
+
+          <text x="61" y="68"
+                text-anchor="end">Sensor</text>
+
+          <text id="resistencia-down" x="114" y="68"
+                fill="#FF4F04">12 kΩ</text>
+
+          <text x="114" y="155">12 kΩ</text>
+
+          <text x="193" y="112"
+                text-anchor="middle">P0</text>
+
+          <text x="90" y="220"
+                text-anchor="middle">GND</text>
+
+        </g>
+
+      </svg>
+
+      <div class="estat-contacte">Tensió a P0</div>
+
+      <div id="tensio-down" class="valor-digital">
+        1,50 V
+      </div>
+
+    </figure>
+
+  </div>
+
+
+  <!-- CONTROL COMÚ DELS DOS CIRCUITS -->
+
+  <div class="level-controls">
+
+    <label for="resistencia-sensor">
+      Resistència del sensor:
+      <strong id="valor-resistencia"
+              style="color: var(--taronja);">12 kΩ</strong>
+    </label>
+
+    <input type="range"
+           id="resistencia-sensor"
+           min="0" max="100" step="1" value="12">
+
+    <div class="range-labels">
+      <span>0 kΩ</span>
+      <span>100 kΩ</span>
+    </div>
+
+    <div class="button-row" style="margin-top: 15px;">
+      <button type="button" class="secondary"
+              id="reset-divisor">
+        Restableix
+      </button>
+    </div>
+
+    <p class="small" style="margin-top: 15px;">
+      Simulació idealitzada del divisor de tensió.
+    </p>
+
+  </div>
+
+</div> <!-- Final del simulador --> 
+
+<p class="key">
+  Observa que, quan disminueix la resistència del sensor, la tensió a P0 <strong>disminueix en el circuit amb pull-up</strong> i <strong>augmenta en el circuit amb pull-down</strong>.
+</p>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+  <a href="https://learn.sparkfun.com/tutorials/pull-up-resistors/all"
+     target="_blank" rel="noopener">↗ Pull-up Resistors</a> · SparkFun<br>
+</div>
+
+
+
+<h3 class="orange">Resistències internes de la micro:bit</h3>
+
+<p>La micro:bit, com moltes altres plaques programables, disposa de resistències internes de <em>pull-up</em> i 
+<em>pull-down</em> que podem activar mitjançant la programació. Això ens permet implementar el divisor de tensió sense necessitat d'incorporar resistències externes.<br>
+A MakeCode, trobem el bloc de configuració d'aquestes resistències al menú <strong>Avançat</strong> / <span style="color: #B22222;"><strong>Pins</strong></span>. 
+Aquesta configuració es fa una sola vegada, a l'inici del programa.</p>
+
+<div class="makecode-explanation">
+
+  <img class="makecode-img"
+       src="imatges/makecode-pulldown.webp"
+       alt="Configuració de la resistència interna del pin P0">
+  <p class="key" style="transform: none;">
+  Seleccionem la resistència interna segons la connexió del sensor:
+  <br>
+  <strong>P0 – GND:</strong> <em>pull-up</em> (amunt)
+  <br>
+  <strong>P0 – 3V:</strong> <em>pull-down</em>
+</p>
+
+</div>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+  <a href="https://makecode.microbit.org/reference/pins/set-pull"
+     target="_blank" rel="noopener">↗ Set Pull</a> · Microsoft MakeCode
+</div>
+
+</section>
+
+<section id="lectura">
+
+  <h2>LECTURA ANALÒGICA</h2>
+
+  <p>La micro:bit incorpora un convertidor analògic-digital (ADC) que transforma la tensió del pin d'entrada en
+  un valor numèric enter comprès entre <strong>0 i 1023</strong>.
+  El valor 0 correspon a una tensió de 0 V i el valor  1023, aproximadament, a la tensió d'alimentació de la placa (3 V). Per obtenir aquest valor, utilitzem el bloc de <strong>lectura analògica</strong> de la categoria
+  <strong style="color: #B22222;">Pins</strong> de MakeCode.</p>
+
+  <figure>
+  <img class="grafic-estats"
+       src="imatges/tensio-lectura-analogica.webp"
+       alt="Correspondència entre la tensió i la lectura analògica"
+       style="width: 50%; margin: 5px 0 15px 0;"
+  </figure>
+
+<p class="key">
+  El convertidor ADC utilitza <strong>10 bits</strong> per dividir el rang de tensions entre 0 i 3 V en 2<sup>10</sup> = 1024 intervals i assigna a cadascun un valor enter comprès entre <strong>0 i 1023</strong>.
+</p>
+
+  <p>En els exemples de programació següents utilitzarem la connexió entre <strong>P0 i 3V</strong> amb la   resistència interna de <em>pull-down</em> activada. Amb aquesta configuració, la lectura augmenta quan disminueix la resistència del sensor.</p>
+
+  <div class="recursos">
+    <strong>Per saber-ne més</strong>
+    <a href="https://makecode.microbit.org/reference/pins/analog-read-pin"
+       target="_blank" rel="noopener">
+       ↗ Analog Read Pin</a> · Microsoft MakeCode
+  </div>
+
+<h3 class="orange">Visualitzem la lectura</h3>
+
+<p>Fem variar les condicions a les quals està sotmès el sensor i premem el botó A de la micro:bit en cada cas per observar com canvia la lectura.</p>
+
+<img class="makecode-img"
+     src="imatges/makecode-analogica-lectura.webp"
+     alt="Programa de lectura analògica"
+     style="max-width: 550px;">
+
+<p>També podem representar la lectura mitjançant un <strong>gràfic de barres</strong> a la pantalla de micro:bit. Aquesta opció, que es troba a la categoria <span style="color: #5c2d91;"><strong>led</strong></span> de Makecode, ens permet observar contínuament les variacions de la lectura sense necessitat de mostrar-ne el valor numèric: com més alt sigui el valor de la lectura, més leds s'encendran en la pantalla.</p>
+
+<div style="display: flex; align-items: center; gap: 30px;">
+
+  <img class="makecode-img"
+       src="imatges/makecode-analogica-barres.webp"
+       alt="Programa de representació gràfica"
+       style="width: 75%; max-width: 620px; margin: 0 auto 0 0;">
+
+  <img src="imatges/microbit-analogica-barres.webp"
+       alt="Representació gràfica a la micro:bit"
+       style="width: 25%; max-width: 120px; margin: 0 0 0 auto;">
+
+</div>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+  <a href="https://makecode.microbit.org/reference/led/plot-bar-graph"
+     target="_blank" rel="noopener">
+     ↗ Plot Bar Graph</a> · Microsoft MakeCode
+</div>
+
+<h3 class="orange">Expressem la lectura en percentatge</h3>
+
+<p>Per facilitar la interpretació de les lectures, podem transformar
+els valors analògics del sensor (0–1023) en un percentatge (0–100 %).</p>
+
+<figure>
+  <img class="grafic-estats"
+       src="imatges/lectura-percentatge.webp"
+       alt="Correspondència entre la lectura analògica i el percentatge"
+       style="width: 50%; margin: 5px 0 15px 0;">
+</figure>
+
+<p>Per fer aquesta conversió, utilitzem el bloc <strong>transforma</strong>
+de la categoria <strong style="color: #5c2d91;">Matemàtiques</strong>
+de MakeCode, que ens permet transformar un rang de valors en un altre
+de manera proporcional.</p>
+
+<figure style="margin: 0;">
+  <img class="grafic-estats"
+     src="imatges/makecode-analogica-percentatge.webp"
+     alt="Programa de lectura analògica en percentatge"
+     style="width: 100%; max-width: none; height: auto; margin: 5px 0 15px 0;">
+</figure>
+
+<p class="key">
+  El percentatge obtingut representa el valor de la lectura dins del rang de l'entrada analògica, però no necessàriament el percentatge de la magnitud física que mesurem.
+</p>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+  <a href="https://makecode.microbit.org/reference/math/map"
+     target="_blank" rel="noopener">↗ Map</a> · Microsoft MakeCode
+</div>
+
+</section>
+
+<!-- PROPOSTES DE PROGRAMACIÓ -->
+<section id="programacio">
+
+  <h2>Propostes de programació</h2>
+
+  <p>A partir de les lectures del sensor podem programar diferents comportaments. A continuació es presenten alguns exemples que podem adaptar a les necessitats dels nostres projectes.</p>
+
+<p class="key">
+  Els <strong>llindars</strong> permeten diferenciar estats o nivells a partir de les lectures del sensor. <strong>Cal determinar-ne els valors experimentalment</strong>, tenint en compte les característiques del sensor i l'aplicació prevista.
+</p>
+
+
+  <h3 id="llindar" class="orange">Activem una alarma</h3>
+
+  <p>Utilitzem un llindar per detectar una determinada situació
+  i activar un indicador d'alarma. En aquest exemple,
+  encenem un LED connectat al pin P1 quan la lectura és igual
+  o superior a 500 i l'apaguem quan és inferior a aquest valor.</p>
+
+<figure>
+  <img class="grafic-estats"
+       src="imatges/llindar-unic.webp"
+       alt="Rang de lectures dividit en dos estats amb un llindar de 500"
+       style="width: 50%; margin: 5px 0 15px 0;">
+</figure>
+
+  <img class="makecode-comentat"
+       src="imatges/makecode-analogica-alarma.webp"
+       alt="Programa d'activació d'una alarma mitjançant un llindar">
+
+  <p class="experimenta">
+    <strong style="color: #FF4F04;">Repte d'ampliació</strong>.
+    Modifica el programa perquè l'alarma s'activi quan la lectura
+    sigui inferior al llindar establert.
+  </p>
+
+<div class="recursos">
+  <strong>Projectes relacionats</strong>
+  <a href="https://maze.education/microbit/lessons/water-level-alarm"
+     target="_blank" rel="noopener">↗ Water Level Alarm</a> · Maze Education<br>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/nightlight/"
+     target="_blank" rel="noopener">↗ Il·luminació nocturna</a> · microbit.org
+</div>
+
+
+  <h3 id="nivells" class="orange">Diferenciem diversos nivells</h3>
+
+<p>Utilitzem dos llindars (300 i 700) per classificar
+les lectures del sensor en tres nivells: baix, mitjà i alt.
+Mostrem els números 1, 2 o 3 a la pantalla de la micro:bit
+segons el nivell detectat.</p>
+
+<figure>
+  <img class="grafic-estats"
+       src="imatges/llindars-multiples.webp"
+       alt="Classificació de les lectures en tres nivells"
+       style="width: 50%; margin: 5px 0 15px 0;">
+</figure>
+
+<img class="makecode-comentat"
+     src="imatges/makecode-analogica-nivells.webp"
+     alt="Programa de classificació de les lectures en tres nivells">
+
+<p class="experimenta">
+  <strong style="color: #FF4F04;">Repte d'ampliació</strong>.
+  Modifica el programa per diferenciar quatre nivells
+  en lloc de tres.
+</p>
+
+
+  <h3 id="actuacio" class="orange">Regulem un actuador</h3>
+
+  <p>En lloc d'establir llindars, podem fer que la resposta d'un actuador variï de manera proporcional a la lectura del sensor.</p>
+
+  <p>En aquest exemple, controlem la posició d'un servomotor connectat al pin P1. Utilitzem el bloc <strong>transforma</strong> per transformar el rang de lectures analògiques (0–1023)
+  en un rang d'angles (0–180°).</p>
+
+  <img class="makecode-comentat"
+       src="imatges/makecode-analogica-actuador.webp"
+       alt="Programa de control proporcional d'un servomotor">
+
+  <p class="experimenta">
+    <strong style="color: #FF4F04;">Repte d'ampliació</strong>.
+    Modifica el programa per limitar el moviment del
+    servomotor entre 30° i 150°.
+  </p>
+
+<div class="recursos">
+  <strong>Projecte relacionat</strong>
+  <a href="https://resources.digitalmoment.org/micro-bit-data-and-climate-change/activities/tools-and-data-together/02-servo-motor-and-data"
+     target="_blank" rel="noopener">↗ Servo Motor and Data</a> · Digital Moment
+</div>
+
+</section>
+
+<!-- 05. MILLOREM LA FIABILITAT DEL SENSOR -->
+<section id="fiabilitat">
+
+  <h2>Millorem la fiabilitat del sensor</h2>
+
+  <p>Podem incorporar diferents estratègies de programació per reduir el deteriorament dels sensors, obtenir lectures més estables i evitar comportaments no desitjats dels actuadors.</p>
+
+  <h3 class="orange" id="alimentacio">Alimentació intermitent</h3>
+
+  <p>En els sensors que utilitzen elèctrodes en contacte amb líquids o materials humits, el pas continuat del corrent elèctric pot provocar reaccions electroquímiques que deterioren els elèctrodes i alteren les lectures.</p>
+
+  <p>Per reduir aquests efectes, podem alimentar el sensor <strong>únicament durant la presa de mesures</strong>.
+    En lloc de connectar-lo entre els pins P0 i 3V, el connectem entre els pins P0 i P1.</p>
+
+<img class="makecode-comentat"
+       src="imatges/makecode-alimentacio-independent.webp"
+       alt="Programa de control proporcional d'un servomotor">
+
+<div class="recursos">
+  <strong>Projecte relacionat</strong>
+  <a href="https://makecode.microbit.org/projects/soil-moisture/code"
+     target="_blank" rel="noopener">↗ Soil Moisture</a> · Microsoft MakeCode
+</div>
+
+<h3 id="estabilitzacio" class="orange">
+  Estabilització de les lectures
+</h3>
+
+<p>Les lectures analògiques poden presentar petites fluctuacions, fins i tot quan les condicions a les quals
+està sotmès el sensor no varien.<br>
+Per obtenir una lectura més estable, podem realitzar diverses lectures consecutives i calcular-ne la mitjana.</p>
+
+<figure>
+  <img class="grafic-estats"
+       src="imatges/estabilitzacio-lectures.webp"
+       alt="Comparació entre les lectures directes del sensor
+       i la mitjana de cada grup de deu lectures"
+       style="width: 75%; margin: 5px 0 15px 0;">
+</figure>
+
+<p>En aquest exemple, cada vegada que premem el botó A, realitzem deu lectures consecutives del sensor i mostrem
+el valor mitjà a la pantalla de la micro:bit.</p>
+
+<a href="https://makecode.microbit.org/_9RpfACMPsV2D" target="_blank" rel="noopener">
+<img class="makecode-comentat"
+     src="imatges/makecode-analogica-mitjana.webp"
+     alt="Programa de càlcul de la mitjana de deu lectures"
+     title="Cica per recuperar el programa a MakeCode"></a>
+<p class="makecode-peu">
+  Clica la imatge per recuperar el programa a MakeCode.
+</p>
+
+<p class="key">
+  Com més lectures utilitzem per calcular la mitjana, més podem reduir les fluctuacions, però més lenta
+  pot ser la resposta del sistema davant dels canvis.
+</p>
+
+<div class="recursos">
+  <strong>Projecte relacionat</strong>
+  <a href="https://learn.browndoggadgets.com/Guide/The+Clapper/245"
+     target="_blank" rel="noopener">↗ The Clapper</a> · Brown Dog Gadgets
+</div>
+
+<h3 id="histeresi" class="orange">Histèresi</h3>
+
+<p>Quan la lectura del sensor fluctua al voltant d'un llindar, es poden produir activacions i desactivacions successives de l'actuador associat.<br>
+Per evitar-ho, podem aplicar la tècnica de la <strong>histèresi</strong>, que consisteix a establir dos llindars diferents, un d'activació i un altre de desactivació.</p>
+
+<p>Recuperem l'exemple de l'alarma i substituïm el llindar de 500 per dos llindars:<br>
+<strong>Llindar d'activació (550):</strong> encenem el LED quan la lectura és igual o superior a 550.<br>
+<strong>Llindar de desactivació (450):</strong> apaguem el LED quan la lectura és igual o inferior a 450.<br>
+Entre els dos llindars, mantenim l'estat anterior del LED.</p>
+
+<figure>
+  <img class="grafic-estats"
+       src="imatges/histeresi.webp"
+       alt="Comparació del comportament de l'alarma
+       amb histèresi i sense histèresi"
+       style="width: 85%; margin: 5px 0 15px 0;">
+</figure>
+
+<img class="makecode-comentat"
+     src="imatges/makecode-analogica-histeresi.webp"
+     alt="Programa d'activació d'una alarma amb histèresi">
+
+<p class="key">
+  La histèresi no elimina les fluctuacions de les lectures, però evita que aquestes provoquin canvis d'estat
+  no desitjats en l'actuador.
+</p>
+
+<div class="recursos">
+  <strong>Projecte relacionat</strong>
+  <a href="https://microbit.org/ca/projects/make-it-code-it/energy-light-timer/"
+     target="_blank" rel="noopener">↗ Temporitzador d'energia de la llum</a> · micro:bit
+</div>
+
+</section>
+
+<!-- REGISTRE DE DADES -->
+
+<section id="registre">
+
+  <h2>Registre de dades</h2>
+
+  <p>En moltes aplicacions ens interessa conèixer com evolucionen les lectures del sensor al llarg del temps. Per fer-ho, cal registrar-les de manera periòdica, emmagatzemar-les i analitzar-les posteriorment.<br>
+
+  La micro:bit V2 disposa d'una memòria interna que permet registrar dades de manera autònoma, sense necessitat d'estar connectada a l'ordinador. Si utilitzem altres plaques controladores, podem recórrer a altres sistemes d'emmagatzematge, com ara una targeta SD.</p>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+  <a href="https://microbit.org/ca/get-started/features/data-logging/"
+     target="_blank" rel="noopener">↗ Registre de dades</a> · microbit.org<br>
+  <a href="https://makecode.microbit.org/reference/datalogger"
+     target="_blank" rel="noopener">↗ Datalogger</a> · MakeCode
+</div>
+
+  <h3 class="orange">Registrem les lectures</h3>
+
+  <p>Per utilitzar aquesta funcionalitat, hem d'afegir l'extensió <strong>datalogger</strong> de MakeCode,
+  que incorpora els blocs de registre de dades.<br>
+  En aquest exemple programem la micro:bit perquè enregistri una lectura del sensor cada segon:</p>
+
+  <a href="https://makecode.microbit.org/_4JXgpjT9c6Wx" target="_blank" rel="noopener">
+  <img class="makecode-comentat"
+       src="imatges/makecode-analogica-registre.webp"
+       alt="Programa de registre periòdic de les lectures del sensor"
+       title="Cica per recuperar el programa a MakeCode"></a>
+
+<p class="makecode-peu">
+  Clica la imatge per recuperar el programa a MakeCode.
+</p>
+
+  <p class="key">
+    Cal escollir l'interval de temps entre lectures en funció de la velocitat amb què varia la magnitud
+    que volem estudiar i de la durada de l'experiment.
+  </p>
+
+  <h3 class="orange">Recuperem i analitzem les dades</h3>
+
+  <p>Un cop finalitzat el registre, podem recuperar
+  les dades emmagatzemades a la micro:bit:</p>
+
+  <ol>
+    <li>Connectem la micro:bit a l'ordinador mitjançant
+    el cable USB.</li>
+    <li>Obrim la unitat MICROBIT.</li>
+    <li>Obrim el fitxer <strong>MY_DATA.HTM</strong>
+    amb el navegador.</li>
+  </ol>
+
+  <p>Podem consultar les dades en forma de taula,
+  visualitzar-ne una representació gràfica o descarregar-les
+  en format CSV per tractar-les amb un full de càlcul.</p>
+
+  <p class="key">
+    Abans de transferir un nou programa a la micro:bit,
+    cal desar les dades dels experiments anteriors,
+    ja que el registre s'esborrarà.
+  </p>
+
+  <div class="recursos">
+    <strong>Projectes relacionats</strong>
+    <a href="https://microbit.org/ca/projects/make-it-code-it/evaporation-experiment/"
+       target="_blank" rel="noopener">↗ Experiment d'evaporació</a> · microbit.org<br>
+    <a href="https://microbit.org/ca/projects/make-it-code-it/environment-data-logger/"
+       target="_blank" rel="noopener">↗ Registrador de dades del medi ambient</a> · microbit.org
+  </div>
+
+</section>
+
+<!-- CALIBRATGE -->
+<section id="calibratge">
+
+  <h2>Calibratge</h2>
+
+  <p>En moltes aplicacions és suficient treballar amb els
+  valors de la lectura analògica, expressar-los en percentatge
+  o establir llindars. En altres, però, ens interessa obtenir
+  una estimació del valor de la magnitud física que mesurem.</p>
+
+  <p>El <strong>calibratge</strong> consisteix a establir
+  una relació entre les lectures que proporciona el sensor
+  i uns valors coneguts de la magnitud que volem mesurar.</p>
+
+  <h3 class="orange">Com calibrem un sensor?</h3>
+
+  <ol>
+    <li>Sotmetem el sensor a diferents condicions de referència,
+    amb valors coneguts de la magnitud que volem mesurar.</li>
+    <li>Registrem les lectures del sensor en cada condició.</li>
+    <li>Establim la relació entre les lectures obtingudes
+    i els valors de referència.</li>
+    <li>Comprovem la validesa d'aquesta relació amb noves
+    mesures.</li>
+    <li>Incorporem la relació obtinguda al programa per
+    convertir les lectures en valors de la magnitud mesurada.</li>
+  </ol>
+
+<figure>
+  <img class="grafic-estats"
+       src="imatges/corba-calibratge.webp"
+       alt="Estimació del valor d'una magnitud mitjançant
+       una corba de calibratge"
+       style="width: 75%; margin: 5px 0 15px 0;">
+</figure>
+
+  <p class="key">
+    El calibratge és específic de cada sensor i només és
+    vàlid dins del rang i de les condicions per als quals
+    s'ha realitzat.
+  </p>
+
+  <div class="recursos">
+  <strong>Guies de calibratge</strong>
+  <a href="calibratge-conductivitat.html">
+    ↗ Calibratge del sensor de conductivitat
+  </a>
+</div>
+
+</section>
+
+<footer class="peu-pagina">
+
+  <div>
+    FABRIQUEM SENSORS!
+
+    <div>
+      Recurs desenvolupat en el marc del projecte
+      <a href="https://projectes.xtec.cat/steamcat/proposteam-2/"
+         target="_blank" rel="noopener"
+         style="display: inline; color: var(--taronja); text-decoration: none;">
+        propoSTEAM</a>
+      del programa STEAMcat.
+    </div>
+  </div>
+
+  <div class="peu-credits">
+
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+       target="_blank" rel="noopener"
+       title="Reconeixement-NoComercial-CompartirIgual 4.0 Internacional">
+
+      <img src="../sensors/imatges/Creative Commons BY-NC-SA.png"
+           alt="Creative Commons BY-NC-SA 4.0">
+
+    </a>
+
+    <div class="peu-autoria">
+      <span>Carolina Crespo López</span>
+      <div class="peu-icones">
+        <a href="mailto:ccrespo@xtec.cat" title="ccrespo@xtec.cat">
+          <img src="../sensors/imatges/gmail.svg" alt="Gmail">
+        </a>
+        <a href="https://x.com/Tecno_Logics"
+           target="_blank" rel="noopener" title="Perfil a X">
+          <img src="../sensors/imatges/x.svg" alt="X">
+        </a>
+        <a href="https://www.linkedin.com/in/carolina-crespo-aa1715273/"
+          target="_blank" rel="noopener" title="Perfil a LinkedIn">
+          <img src="../sensors/imatges/linkedin.svg" alt="LinkedIn">
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer> 
+     
+</main>
+<script src="simulador-digital.js"></script>
+</body>
+</html>

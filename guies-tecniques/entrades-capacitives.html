@@ -1,0 +1,252 @@
+<!-- SENSORS DIGITALS -->
+
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrades tàctils capacitives · Fabriquem sensors!</title>
+  <link rel="stylesheet" href="../css/estil.css">
+  <script src="../js/navegacio.js" defer></script>
+</head>
+
+<body>
+
+  <!-- CAPÇALERA I ÍNDEX: enllaços a les seccions de la mateixa pàgina -->
+  <div class="layout">
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">⚙</span>
+        FABRIQUEM SENSORS!
+      </a>
+      <p class="collection">
+        Guies de construcció i experimentació
+      </p>
+    </div>
+      <nav aria-label="Índex de la guia">
+
+  <p class="nav-title">
+    <a href="#presentacio">ENTRADES CAPACITIVES</a>
+  </p>
+
+  <a href="#connexio">Connexió del sensor</a>
+  <a href="#configuracio">Configuració de l'entrada</a>
+  <a href="#programacio">Propostes de programació</a>
+  <a class="sub" href="#comprovacio">Comprovem el funcionament</a>
+  <a class="sub" href="#zones">Detectem diverses zones tàctils</a>
+  <a class="sub" href="#durada">Diferenciem la durada del contacte</a>
+  <a class="nav-home" href="../index.html">← Tornar a l'inici</a>
+
+</nav>
+    </aside>
+
+    <main id="contingut">
+
+<section id="presentacio">
+
+  <header class="hero model-hero">
+    <div class="hero-title">
+      <div>
+        <p class="model-context">GUIES TÈCNIQUES</p>
+        <h1>ENTRADES TÀCTILS CAPACITIVES</h1>
+        <p class="subtitle">
+          Connexió i programació de sensors tàctils capacitius
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <p>Les entrades tàctils capacitives permeten detectar el contacte o l'apropament d'una part del cos a una superfície conductora, fins i tot a través d'un recobriment aïllant.</p>
+
+  <p>La micro:bit V2 permet configurar alguns dels seus pins en aquest mode de detecció, fet que facilita la connexió i la programació dels nostres sensors sense necessitat de components electrònics addicionals.</p>
+
+  <div class="sensors-relacionats">
+
+    <a class="sensor-relacionat"
+       href="../sensors/tactil/index.html">
+      <img src="../sensors/tactil/imatges/sensor-tactil.webp"
+           alt="Sensor tàctil capacitiu">
+      <div>
+        <strong>Sensor tàctil capacitiu →</strong>
+        <p>Detecció del contacte o l'apropament sense aplicar pressió.</p>
+      </div>
+    </a>
+
+  </div>
+
+</section>
+
+<section id="connexio">
+
+  <h2>CONNEXIÓ DEL SENSOR</h2>
+
+  <p>A diferència dels sensors basats en el contacte elèctric, els nostres sensors tàctils capacitius disposen d'un únic terminal de connexió. Només cal connectar l'elèctrode a un dels pins P0, P1 o P2 d'una micro:bit V2, sense necessitat d'afegir resistències ni de fer cap connexió a GND o a 3V.<br>
+Si volem disposar de diverses zones tàctils independents, connectarem cada elèctrode a un pin diferent.</p>
+
+  <div class="connection-grid">
+
+    <figure>
+      <img src="imatges/connexio-capacitiva.svg"
+           alt="Sensor tàctil capacitiu connectat a P0">
+      <figcaption>Connexió d'un sensor</figcaption>
+    </figure>
+
+    <figure>
+      <img src="imatges/connexio-capacitiva-multiple.svg"
+           alt="Tres elèctrodes connectats a P0, P1 i P2">
+      <figcaption>Connexió de diversos sensors</figcaption>
+    </figure>
+
+  </div>
+
+  <p class="key">
+Si disposem d'una micro:bit V1 o volem treballar amb més de tres sensors capacitius,   podem recórrer a un mòdul extern de detecció capacitiva, com el <strong>MPR121</strong>, que permet gestionar fins a 12 elèctrodes independents. MakeCode disposa de l'extensió <a href="https://makecode.microbit.org/pkg/1010Technologies/pxt-makerbit-touch" target="_blank" rel="noopener" style="color: #FF4F04; text-decoration: none;">↗ MakerBit Touch MPR121</a>, desenvolupada per a la placa MakerBit, que incorpora aquest controlador.
+</p>
+  </p>
+
+</section>
+
+<section id="configuracio">
+
+  <h2>CONFIGURACIÓ DE L'ENTRADA</h2>
+
+  <p>La micro:bit V2 permet configurar els pins P0, P1 i P2 en dos modes de detecció tàctil:<br>
+▪️<strong>Mode resistiu:</strong> detecta el contacte quan es tanca un circuit elèctric entre el pin i GND,       habitualment a través del cos de l'usuari.<br>
+▪️<strong>Mode capacitiu:</strong> detecta variacions de capacitat elèctrica provocades pel contacte o 'apropament, sense necessitat de tancar un circuit elèctric a través del cos.</p>
+
+  <p>Per defecte, aquests tres pins estan configurats en mode resistiu. Per utilitzar els nostres sensors, cal configurar el pin corresponent en mode capacitiu a l'inici del programa mitjançant el bloc corresponent de la categoria <strong style="color: #B22222;">Pins</strong>.</p>
+
+  <figure>
+    <img src="imatges/configuracio-capacitiva.webp"
+         alt="Configuració del pin P0 en mode tàctil capacitiu"
+         style="width: 50%;">
+  </figure>
+
+<p style="margin-top: 25px;">
+<strong>Atenció!</strong> Per defecte, MakeCode utilitza P0 com a sortida d'àudio. Si el nostre projecte incorpora   sons, podem connectar el sensor a P1 o P2, o desactivar la sortida d'àudio pels pins i utilitzar únicament   l'altaveu integrat de la micro:bit V2.</p>
+
+  <p class="key">
+Les entrades tàctils capacitives de la micro:bit, amb els blocs estàndard de MakeCode, no permeten obtenir valors numèrics de capacitat ni definir llindars d'activació. Per ajustar la sensibilitat del sensor haurem d'experimentar amb el seu disseny físic.
+</p>
+
+  <div class="recursos">
+    <strong>Per saber-ne més</strong>
+    <a href="https://makecode.microbit.org/reference/pins/touch-set-mode"
+       target="_blank" rel="noopener">↗ Touch Set Mode</a>
+    · Microsoft MakeCode
+  </div>
+
+</section>
+
+<section id="programacio">
+
+  <h2>PROPOSTES DE PROGRAMACIÓ</h2>
+
+  <p>Un cop configurades les entrades en mode capacitiu, podem utilitzar els sensors tàctils per generar diferents
+    respostes en funció de les interaccions de l'usuari.</p>
+
+  <h3 id="comprovacio" class="orange">Comprovem el funcionament</h3>
+
+  <p>Per comprovar el funcionament del sensor utilitzarem el bloc de detecció de pulsació d'un pin, de la categoria <strong style="color: #D400D4;">Entrada</strong>. Aquest bloc retorna un valor booleà (cert o fals) segons si el sensor està activat o no.<br>
+  Per obtenir una resposta immediata i evitar les pauses associades a la visualització d'icones, encendrem el LED central de la matriu de la micro:bit mentre el sensor es mantingui activat i l'apagarem quan torni al seu estat de repòs.</p>
+
+  <img class="makecode-comentat"
+       src="imatges/makecode-comprovacio.webp"
+       alt="Programa de comprovació del sensor tàctil capacitiu">
+
+  <p class="key">
+    Podem utilitzar aquest programa per dur a terme els assaigs de caracterització del sensor.
+  </p>
+
+<h3 id="zones" class="orange">Detectem diverses zones tàctils</h3>
+
+<p>Podem distribuir diversos elèctrodes en diferents zones d'un objecte per identificar en quina d'elles es produeix una interacció.<br>
+En aquest exemple connectarem tres sensors als pins P0, P1 i P2 de la micro:bit i assignarem a cadascun un LED diferent de la matriu. Cada LED s'encendrà mentre el sensor corresponent es mantingui activat.</p>
+
+<img class="makecode-comentat"
+     src="imatges/makecode-zones.webp"
+     alt="Programa de detecció de tres zones tàctils independents">
+
+<p class="key">
+  Aquest programa ens permet comprovar si els sensors responen de manera independent o si es produeixen   activacions simultànies no desitjades.<br>
+És important utilitzar tres estructures condicionals independents, ja que volem poder detectar l'activació de més d'un sensor alhora.
+</p>
+
+<h3 id="durada" class="orange">Diferenciem la durada del contacte</h3>
+
+<p>La durada d'una interacció pot aportar informació addicional. Podem programar respostes diferents segons el temps que el sensor es manté activat.</p>
+
+<p>En aquest exemple mesurarem el temps transcorregut entre l'activació i la desactivació del sensor i establirem un llindar de 2 segons per diferenciar dos tipus d'interacció:<br>
+▪️<strong>Contacte breu:</strong> mostrem un cor petit.<br>
+▪️<strong>Contacte prolongat:</strong> mostrem un cor gran.</p>
+
+<img class="makecode-comentat"
+     src="imatges/makecode-durada-capacitiu.webp"
+     alt="Programa de detecció de la durada del contacte">
+
+<p class="experimenta">
+  <strong style="color: #FF4F04;">Repte d'ampliació</strong>. Modifica el programa per diferenciar tres tipus d'interacció en funció de la seva durada.
+</p>
+
+<div class="recursos">
+  <strong>Per saber-ne més</strong>
+  <a href="https://ukbaz.github.io/howto/microbit_touch.html" target="_blank" rel="noopener">↗ Capacitive Touch With micro:bit</a> · Barry Byford<br>
+  Una tècnica alternativa de detecció capacitiva mitjançant lectures analògiques que permet definir llindars d'activació i experimentar amb la sensibilitat del sensor.
+</div>
+
+</section>
+
+<footer class="peu-pagina">
+
+  <div>
+    FABRIQUEM SENSORS!
+
+    <div>
+      Recurs desenvolupat en el marc del projecte
+      <a href="https://projectes.xtec.cat/steamcat/proposteam-2/"
+         target="_blank" rel="noopener"
+         style="display: inline; color: var(--taronja); text-decoration: none;">
+        propoSTEAM</a>
+      del programa STEAMcat.
+    </div>
+  </div>
+
+  <div class="peu-credits">
+
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+       target="_blank" rel="noopener"
+       title="Reconeixement-NoComercial-CompartirIgual 4.0 Internacional">
+
+      <img src="../sensors/imatges/Creative Commons BY-NC-SA.png"
+           alt="Creative Commons BY-NC-SA 4.0">
+
+    </a>
+
+    <div class="peu-autoria">
+      <span>Carolina Crespo López</span>
+      <div class="peu-icones">
+        <a href="mailto:ccrespo@xtec.cat" title="ccrespo@xtec.cat">
+          <img src="../sensors/imatges/gmail.svg" alt="Gmail">
+        </a>
+        <a href="https://x.com/Tecno_Logics"
+           target="_blank" rel="noopener" title="Perfil a X">
+          <img src="../sensors/imatges/x.svg" alt="X">
+        </a>
+        <a href="https://www.linkedin.com/in/carolina-crespo-aa1715273/"
+          target="_blank" rel="noopener" title="Perfil a LinkedIn">
+          <img src="../sensors/imatges/linkedin.svg" alt="LinkedIn">
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer> 
+     
+</main>
+<script src="simulador-digital.js"></script>
+</body>
+</html>
