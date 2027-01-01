@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A. Elèctrodes · Sensor de nivell d'aigua · Fabriquem sensors!</title>
+  <link rel="stylesheet" href="../../css/estil.css">
+</head>
+<body>
+
+<!-- CAPÇALERA I ÍNDEX: enllaços a les seccions de la mateixa pàgina -->
+<div class="layout">
+<aside class="sidebar">
+
+  <div class="sidebar-brand">
+    <a class="brand" href="../../index.html">
+    <span aria-hidden="true">⚙</span>
+      FABRIQUEM SENSORS!
+    </a>
+
+    <p class="collection">
+      Guies de construcció i experimentació
+    </p>
+  </div>
+
+  <nav aria-label="Índex de la guia">
+
+    <p class="nav-title">
+      <a href="index.html#presentacio">SENSOR DE NIVELL D'AIGUA</a>
+    </p>
+
+    <a href="index.html#presentacio">Presentació i aplicacions</a>
+    <a href="index.html#principi">Principi de funcionament</a>
+    <a href="index.html#propostes">Propostes constructives</a>
+
+    <a class="sub active" href="model-a.html">A. Elèctrodes</a>
+    <a class="sub" href="model-b.html">B. Flotadors</a>
+
+    <a href="index.html#materials">Criteris de construcció</a>
+    <a href="index.html#caracteritzacio">Assaigs i caracterització</a>
+    <a href="../../guies-tecniques/entrades-analogiques.html">Connexió i programació</a>
+
+  <a class="nav-home" href="../../index.html">← Tornar a l'inici</a>
+
+  </nav>
+  </aside>
+
+  <main id="contingut">
+
+  <header class="hero model-hero">
+    <div class="hero-title">
+      <div>
+        <p class="model-context">SENSOR DE NIVELL D'AIGUA</p>
+          <h1>A. ELÈCTRODES</h1>
+        <p class="subtitle">Conductivitat elèctrica de l'aigua</p>
+      </div>
+    </div>
+  </header>
+
+<!-- MODEL A -->
+<section id="model-a" class="model">
+
+  <p>Aquest model està format per un elèctrode comú, situat a la part inferior del recipient, i un o diversos elèctrodes de detecció situats a diferents altures.</p>
+
+  <p>Quan l'aigua arriba a un dels elèctrodes de detecció, la seva conductivitat elèctrica permet el pas del corrent entre aquest elèctrode i l'elèctrode comú. D'aquesta manera, podem detectar si l'aigua ha arribat a una determinada altura o distingir diversos nivells preestablerts.</p>
+
+<div class="model-views">
+
+  <figure>
+    <img src="imatges/model-a0.webp"
+         alt="Dos elèctrodes per detectar un únic nivell">
+    <figcaption>Dos elèctrodes · un únic nivell</figcaption>
+  </figure>
+
+  <figure>
+    <img src="imatges/model-a1.webp"
+         alt="Elèctrodes de diferents longituds">
+    <figcaption>Elèctrodes de diferents longituds</figcaption>
+  </figure>
+
+  <figure>
+    <img src="imatges/model-a3.webp"
+         alt="Elèctrodes metàl·lics fixats a la paret del recipient">
+    <figcaption>Elèctrodes a la paret del recipient</figcaption>
+  </figure>
+
+</div>
+
+<h3 class="orange">Materials i construcció</h3>
+
+<p>Per construir aquest model necessitem:</p>
+
+<ul>
+  <li>Un recipient, preferiblement transparent.</li>
+  <li>Un elèctrode comú i tants elèctrodes de detecció
+  com nivells vulguem detectar.</li>
+  <li>Un suport de material aïllant o elements de
+  fixació dels elèctrodes.</li>
+  <li>Un cable de connexió per a cada elèctrode.</li>
+</ul>
+
+<p>En funció de la solució constructiva escollida, cal tenir en compte algunes consideracions:</p>
+
+<p><strong>Elèctrodes de diferents longituds.</strong>
+Els elèctrodes es fixen a un suport horitzontal de material aïllant situat a la part superior del recipient. La longitud de cada elèctrode determina l'altura de detecció. Aquesta solució facilita la modificació dels nivells i permet mantenir les connexions elèctriques fora de l'aigua.</p>
+
+<p><strong>Elèctrodes a la paret del recipient.</strong>
+Podem utilitzar cargols d'acer inoxidable que travessin la paret del recipient a les altures desitjades. Cal garantir l'estanquitat dels orificis mitjançant juntes de goma o elements de segellament adequats.</p>
+
+<p>En tots dos casos, els elèctrodes s'han de mantenir separats entre si i és recomanable utilitzar materials resistents a la corrosió.</p>
+
+<p class="experimenta">
+  Consulta l'apartat
+  <a class="internal-link" href="index.html#materials">Criteris de construcció</a>
+  per conèixer les diferents opcions de materials i els criteris per seleccionar-los.
+  <a class="internal-link" href="index.html#materials"
+     aria-label="Ves a Criteris de construcció">→</a>
+</p>
+
+<h3 class="orange">Experimentem amb el disseny</h3>
+
+<p>Experimentem amb les variables següents i analitzem com influeixen en el funcionament del sensor i en la fiabilitat de la detecció dels nivells d'aigua. Per fer-ho, cal modificar una sola variable cada vegada i mantenir constants la resta.</p>
+
+<div class="experiments">
+
+  <article>
+    <img src="imatges/exp-a1-material.webp"
+         alt="Elèctrodes de diferents materials conductors">
+    <h4>Material dels elèctrodes</h4>
+    <p>Comparem el comportament de diferents materials conductors i observem el seu deteriorament després d'un període d'utilització.</p>
+  </article>
+
+  <article>
+    <img src="imatges/exp-a2-separacio.webp"
+         alt="Elèctrodes amb diferents separacions">
+    <h4>Separació entre els elèctrodes</h4>
+    <p>Modifiquem la distància entre els elèctrodes i analitzem com influeix en la resistència elèctrica mesurada i en la fiabilitat de la detecció.</p>
+  </article>
+
+  <article>
+    <img src="imatges/exp-a3-nivells.webp"
+         alt="Diferents nombres i altures dels elèctrodes">
+    <h4>Nombre i altura dels elèctrodes</h4>
+    <p>Experimentem amb diferents nombres d'elèctrodes i distribucions en altura per adaptar els nivells de detecció a cada aplicació.</p>
+  </article>
+
+  <article>
+    <img src="imatges/exp-a4-aigua.webp"
+         alt="Recipients amb diferents tipus d'aigua">
+    <h4>Conductivitat de l'aigua</h4>
+    <p>Comprovem si el sensor funciona correctament 
+    amb diferents tipus d'aigua: destil·lada, de 
+    l'aixeta o amb sals dissoltes.</p>
+  </article>
+
+</div>
+<p class="experimenta">
+   Consulta l'apartat
+    <a class="internal-link" href="index.html#caracteritzacio">Caracterització del sensor</a>
+    per conèixer diferents procediments experimentals que et
+    permetran analitzar i comparar el comportament dels prototips.
+    <a class="internal-link" href="index.html#caracteritzacio" aria-label="Ves a Caracterització del sensor">→</a>
+</p>
+
+
+<h3 class="orange">Models de referència</h3>
+
+<p>Aquests exemples ens permeten descobrir altres maneres 
+de construir sensors basats en el mateix principi de 
+funcionament i trobar idees per adaptar o millorar 
+el nostre disseny:</p>
+
+<div class="reference-grid">
+
+  <a href="https://maze.education/microbit/lessons/water-level-alarm"
+     target="_blank" rel="noopener">
+    <img src="imatges/ref-a1.webp"
+         alt="Sensor de nivell amb dos elèctrodes metàl·lics">
+    <span>Dos elèctrodes metàl·lics<br>sobre un suport aïllant<br>
+    <span style="font-size: 0.85em;">Maze Education ↗</span></span>
+  </a>
+
+  <a href="https://asset.conrad.com/media10/add/160267/c1/-/en/001968201ML01/bedienungs-und-sicherheitshinweise-1968201-makerfactory-adventskalender-fuer-microbit-adventskalender.pdf#page=30"
+     target="_blank" rel="noopener">
+    <img src="imatges/ref-a2.webp"
+         alt="Sensor de nivell amb làmines conductores">
+    <span>Làmines conductores<br>de diferents longituds<br>
+    <span style="font-size: 0.85em;">Makerfactory ↗</span></span>
+  </a>
+
+  <a href="https://www.robotique.site/tutorial/measure-water-level-using-microbit/"
+     target="_blank" rel="noopener">
+    <img src="imatges/ref-a3.webp"
+         alt="Sensor de nivell amb cables Dupont">
+    <span>Elèctrodes de cable Dupont<br>a la paret d'una ampolla<br>
+    <span style="font-size: 0.85em;">Robotique ↗</span></span>
+  </a>
+
+</div>
+
+</section>
+
+<div class="next-step">
+  Seguim:
+  <a class="internal-link" href="../../guies-tecniques/entrades-analogiques.html">
+    Connexió i programació del sensor →
+  </a>
+</div>   
+
+<footer class="peu-pagina">
+
+  <div>
+    FABRIQUEM SENSORS!
+
+    <div>
+      Recurs desenvolupat en el marc del projecte
+      <a href="https://projectes.xtec.cat/steamcat/proposteam-2/"
+         target="_blank" rel="noopener"
+         style="display: inline; color: var(--taronja); text-decoration: none;">
+        propoSTEAM</a>
+      del programa STEAMcat.
+    </div>
+  </div>
+
+  <div class="peu-credits">
+
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+       target="_blank" rel="noopener"
+       title="Reconeixement-NoComercial-CompartirIgual 4.0 Internacional">
+
+      <img src="../imatges/Creative Commons BY-NC-SA.png"
+           alt="Creative Commons BY-NC-SA 4.0">
+
+    </a>
+
+    <div class="peu-autoria">
+      <span>Carolina Crespo López</span>
+      <div class="peu-icones">
+        <a href="mailto:ccrespo@xtec.cat" title="ccrespo@xtec.cat">
+          <img src="../imatges/gmail.svg" alt="Gmail">
+        </a>
+        <a href="https://x.com/Tecno_Logics"
+           target="_blank" rel="noopener" title="Perfil a X">
+          <img src="../imatges/x.svg" alt="X">
+        </a>
+        <a href="https://www.linkedin.com/in/carolina-crespo-aa1715273/"
+          target="_blank" rel="noopener" title="Perfil a LinkedIn">
+          <img src="../imatges/linkedin.svg" alt="LinkedIn">
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer> 
+
+  
+    </main>
+  </div>
+</body>
+</html>

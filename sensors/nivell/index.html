@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sensor de nivell d'aigua · Fabriquem sensors!</title>
+  <link rel="stylesheet" href="../../css/estil.css">
+  <script src="sensor.js" defer></script>
+  <script src="../../js/navegacio.js" defer></script>
+</head>
+<body>
+
+  <!-- CAPÇALERA I ÍNDEX: enllaços a les seccions de la mateixa pàgina -->
+  <div class="layout">
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <a class="brand" href="../../index.html">
+        <span aria-hidden="true">⚙</span>
+        FABRIQUEM SENSORS!
+      </a>
+      <p class="collection">
+        Guies de construcció i experimentació
+      </p>
+    </div>
+
+      <nav aria-label="Índex de la guia">
+
+  <p class="nav-title">
+    <a href="index.html#presentacio">
+      SENSOR DE NIVELL D'AIGUA
+    </a>
+  </p>
+
+  <a href="#presentacio">Presentació i aplicacions</a>
+  <a href="#principi">Principi de funcionament</a>
+  <a href="#propostes">Propostes constructives</a>
+
+  <a class="sub" href="model-a.html">A. Elèctrodes</a>
+  <a class="sub" href="model-b.html">B. Flotadors</a>
+
+  <a href="#materials">Criteris de construcció</a>
+
+  <a href="#caracteritzacio">Assaigs i caracterització</a>
+  <a href="#connexio">Connexió i programació</a>
+
+  <a class="nav-home" href="../../index.html">← Tornar a l'inici</a>
+
+</nav>
+    </aside>
+
+    <main id="contingut">
+      <!-- 01. PRESENTACIÓ I APLICACIONS -->
+
+<section id="presentacio" class="hero">
+
+  <div class="hero-title hero-compact">
+
+    <div>
+      <h1>SENSOR DE NIVELL D'AIGUA</h1>
+      <p class="subtitle">
+        Detecció i mesura de l'altura de l'aigua
+      </p>
+    </div>
+
+    <img class="hero-image"
+     src="../imatges/sensor-nivell.webp"
+     width="720" height="697"
+     alt="Prototip de sensor de nivell d'aigua">
+
+    <p class="intro">
+      Aquest sesor permet detectar si l'aigua continuda en un dipòsit ha arribat a una determinada altura o mesurar com varia el seu nivell. Es pot utilitzar en sistemes de monitoratge, control automàtic i alerta. Alguns exemples:
+    </p>
+
+  </div>
+
+  <div class="applications">
+
+    <figure>
+      <img src="imatges/aplicacio-1.webp" width="1254" height="1254"
+           alt="Control del nivell d'aigua en un dipòsit">
+      <figcaption>Control d'ompliment
+    <span class="activitat-relacionada">
+    L'utilitzem en l'activitat<br>
+    <a href="https://ja.cat/steam-cisterna" target="_blank" rel="noopener">
+      De l'aixeta a la cisterna</a><br>
+    <a href="https://ja.cat/steam-refugi" target="_blank" rel="noopener">
+      Refugi a l'alta muntanya
+    </a>
+
+  </span></figcaption>
+    </figure>
+
+    <figure>
+      <img src="imatges/aplicacio-2.webp" width="1254" height="1254"
+           alt="Control del nivell d'aigua en un sistema de reg">
+      <figcaption>Reg automàtic</figcaption>
+    </figure>
+
+    <figure>
+      <img src="imatges/aplicacio-3.webp" width="1254" height="1254"
+           alt="Sensor per detectar el desbordament d'un recipient">
+      <figcaption>Detecció de desbordaments</figcaption>
+    </figure>
+
+    <figure>
+      <img src="imatges/aplicacio-4.webp" width="1254" height="1254"
+           alt="Sistema d'alerta per la crescuda d'un riu">
+      <figcaption>Alerta per inundacions
+    <span class="activitat-relacionada">
+    L'utilitzem en l'activitat<br>
+    <a href="https://ja.cat/steam-vall" target="_blank" rel="noopener">
+      Alerta a la vall
+    </a>
+  </span></figcaption>
+    </figure>
+
+    <figure>
+      <img src="imatges/aplicacio-5.webp" width="1254" height="1254"
+           alt="Sistema de recollida i emmagatzematge d'aigua de pluja">
+      <figcaption>Aprofitament de la pluja
+<span class="activitat-relacionada">
+    L'utilitzem en l'activitat<br>
+    <a href="https://ja.cat/steam-refugi" target="_blank" rel="noopener">
+      Refugi a l'alta muntanya
+    </a>
+  </span></figcaption>
+    </figure>
+
+  </div>
+
+</section>
+
+      <!-- 02. PRINCIPI DE FUNCIONAMENT -->
+
+<section id="principi">
+
+  <h2>Principi de funcionament</h2>
+
+  <p>Podem detectar el nivell de l'aigua aprofitant diferents propietats físiques, com la <strong>conductivitat elèctrica de l'aigua</strong> o la <strong>flotabilitat dels materials</strong>.</p>
+
+  <p>En el primer cas, l'aigua permet el pas del corrent elèctric entre elèctrodes situats a diferents altures. En el segon, el moviment d'un flotador permet tancar un circuit elèctric, ja sigui mitjançant un desplaçament vertical o un braç articulat.</p>
+
+  <p>Segons la solució constructiva, podem detectar si l'aigua ha arribat a una determinada altura o distingir diversos nivells preestablerts.</p>
+
+  <p class="experimenta">
+    <strong>Experimenta amb el simulador:</strong>
+    modifica el nivell de l'aigua i observa la resposta dels tres tipus de sensors.
+  </p>
+
+  <!-- SIMULADOR INTERACTIU -->
+
+  <div class="simulator level-simulator">
+
+    <div class="level-models">
+
+      <!-- MODEL A: ELÈCTRODES -->
+
+      <div class="level-model">
+
+        <svg viewBox="0 0 170 180"
+             role="img"
+             aria-label="Sensor amb elèctrodes a diferents altures">
+
+          <rect class="aigua" x="16" y="160"
+                width="138" height="0"
+                fill="#A2D3E5" fill-opacity="0.6"/>
+
+          <path d="M15 35 V160 H155 V35"
+                fill="none" stroke="#91A4B1"
+                stroke-width="2"/>
+
+          <!-- Elèctrode comú -->
+          <rect x="30" y="22" width="6" height="133"
+                fill="#81909A"/>
+
+          <!-- Elèctrodes de detecció -->
+          <rect x="65" y="22" width="6" height="116"
+                fill="#81909A"/>
+          <rect x="100" y="22" width="6" height="83"
+                fill="#81909A"/>
+          <rect x="135" y="22" width="6" height="50"
+                fill="#81909A"/>
+
+          <!-- Suport -->
+          <rect x="8" y="30" width="154" height="8"
+                rx="2" fill="#BB9974"/>
+
+          <!-- Indicadors -->
+          <circle id="indicador1" cx="68" cy="12"
+                  r="5" fill="#C5CDD3"/>
+          <circle id="indicador2" cx="103" cy="12"
+                  r="5" fill="#C5CDD3"/>
+          <circle id="indicador3" cx="138" cy="12"
+                  r="5" fill="#C5CDD3"/>
+
+        </svg>
+
+        <h4>Elèctrodes</h4>
+
+        <div class="level-result" id="resultatA">0 / 3</div>
+
+        <p class="small">Nivells detectats</p>
+
+      </div>
+
+
+      <!-- MODEL B: FLOTADOR AMB DESPLAÇAMENT VERTICAL -->
+
+      <div class="level-model">
+
+        <svg viewBox="0 0 170 180"
+             role="img"
+             aria-label="Flotador de suro amb contacte elèctric">
+
+          <rect class="aigua" x="16" y="160"
+                width="138" height="0"
+                fill="#A2D3E5" fill-opacity="0.6"/>
+
+          <path d="M15 35 V160 H155 V35"
+                fill="none" stroke="#91A4B1"
+                stroke-width="2"/>
+
+          <!-- Tub guia obert pels extrems -->
+          <path d="M57 18 V155 M113 18 V155"
+                stroke="#91A4B1" stroke-width="2"
+                fill="none"/>
+
+          <rect x="58" y="18" width="54" height="137"
+                fill="#DDEBF1" fill-opacity="0.15"/>
+
+          <!-- Contactes metàl·lics interiors -->
+          <rect x="57" y="22" width="4" height="37"
+                fill="#A9B5BE"/>
+          <rect x="109" y="22" width="4" height="37"
+                fill="#A9B5BE"/>
+
+          <!-- Connexions -->
+          <path d="M57 40 H37 V12"
+                fill="none" stroke="#C45E43"
+                stroke-width="2"/>
+          <path d="M113 40 H133 V12"
+                fill="none" stroke="#687985"
+                stroke-width="2"/>
+
+          <!-- Flotador mòbil -->
+          <g id="flotadorB">
+
+            <!-- Tap de suro -->
+            <rect x="61" y="0" width="48" height="23"
+                  rx="3" fill="#BC8D53"/>
+
+            <!-- Paper d'alumini -->
+            <rect x="60" y="-6" width="50" height="8"
+                  rx="1" fill="#A9B5BE"
+                  stroke="#81909A"/>
+
+          </g>
+
+          <circle id="indicadorB" cx="85" cy="12"
+                  r="6" fill="#C5CDD3"/>
+
+        </svg>
+
+        <h4>Flotador vertical</h4>
+
+        <div class="level-result" id="resultatB">
+          En repòs
+        </div>
+
+        <p class="small">Detecció d'un llindar</p>
+
+      </div>
+
+
+      <!-- MODEL C: FLOTADOR AMB BRAÇ ARTICULAT -->
+
+<div class="level-model">
+
+  <svg viewBox="0 0 170 180"
+       role="img"
+       aria-label="Flotador amb braç articulat i contactes elèctrics">
+
+    <!-- Aigua -->
+    <rect class="aigua" x="51" y="160"
+          width="108" height="0"
+          fill="#A2D3E5" fill-opacity="0.6"/>
+
+    <!-- Recipient -->
+    <path d="M50 35 V160 H160 V35"
+          fill="none" stroke="#91A4B1"
+          stroke-width="2"/>
+
+    <!-- Suport fix -->
+    <rect x="34" y="25" width="9" height="87"
+          fill="#BB9974"/>
+
+    <path d="M9 112 H34"
+          stroke="#BB9974" stroke-width="8"/>
+
+    <!-- Contacte elèctric fix -->
+    <path id="contacteFixC"
+      d="M16 103.15 A28.2 28.2 0 0 0 19.15 110.04"
+      fill="none"
+      stroke="#81909A"
+      stroke-width="2"
+      stroke-linecap="round"/>
+
+    <path d="M9 120 H34"
+      stroke="#BB9974" stroke-width="8"/>
+
+    <path d="M16 103.15 H6 V22"
+      stroke="#536777" stroke-width="2"
+      fill="none"/>
+
+    <!-- Connexió del contacte fix -->
+    <path d="M12 107 H6 V22"
+          stroke="#536777" stroke-width="2"
+          fill="none"/>
+
+    <!-- Braç articulat -->
+    <line id="bracC"
+          x1="20" y1="95"
+          x2="130" y2="95"
+          stroke="#BB9974" stroke-width="6"
+          stroke-linecap="round"/>
+
+    <!-- Contacte elèctric mòbil -->
+    <circle id="contacteMobilC"
+            cx="20" cy="95" r="3.2"
+            fill="#81909A"/>
+
+    <!-- Connexió del contacte mòbil -->
+    <path id="cableC"
+          stroke="#C45E43" stroke-width="1.5"
+          fill="none"/>
+
+    <!-- Eix de gir -->
+    <circle cx="43" cy="95" r="5"
+            fill="#778793" stroke="#536777"/>
+
+    <circle cx="43" cy="95" r="2"
+            fill="#D3DADE"/>
+
+    contacteFixC.setAttribute(
+  "stroke",
+  actiuC ? colorActiu : colorContacte
+);
+
+    <!-- Flotador de suro -->
+    <ellipse id="flotadorC"
+             cx="130" cy="95"
+             rx="14" ry="9"
+             fill="#D6B47C"
+             stroke="#B69562"/>
+
+    <!-- Indicador -->
+    <circle id="indicadorC"
+        cx="90" cy="12" r="6"
+        fill="#C5CDD3"/>
+
+  </svg>
+
+  <h4>Flotador articulat</h4>
+
+  <div class="level-result" id="resultatC">
+    En repòs
+  </div>
+
+  <p class="small">Detecció d'un llindar</p>
+
+</div>
+
+    </div>
+
+
+    <!-- CONTROL COMÚ -->
+
+    <div class="level-controls">
+
+      <label for="nivell">
+        Nivell d'aigua:
+        <strong id="valorNivell">55 %</strong>
+      </label>
+
+      <input id="nivell" type="range"
+             min="0" max="100" step="1" value="55">
+
+      <div class="range-labels">
+        <span>Buit</span>
+        <span>Ple</span>
+      </div>
+
+      <p class="small">
+        Simulació idealitzada del comportament
+        dels tres models.
+      </p>
+
+    </div>
+
+  </div>
+
+  <p class="key">
+    L'elecció del tipus de sensor dependrà de la informació que necessitem obtenir: <strong>detectar un nivell, distingir diversos nivells o mesurar-ne la variació contínua.</strong>
+  </p>
+
+</section>
+
+<!-- 03. PROPOSTES CONSTRUCTIVES -->
+
+<section id="propostes">
+  <h2>Propostes constructives</h2>
+
+  <p>Podem construir sensors de nivell d'aigua amb diferents materials i solucions constructives. Es presenten tres alternatives que aprofiten la conductivitat elèctrica de l'aigua o la flotabilitat dels materials.<br>
+<strong>Clica sobre les imatges</strong> per descobrir com construir aquests sensors, experimentar amb el seu disseny i explorar diferents models de referència.</p>
+
+  <div class="models-grid">
+
+    <a class="model-card" href="model-a.html">
+      <img src="imatges/model-a.webp" alt="Sensor amb elèctrodes a diferents altures">
+      <strong>A. Elèctrodes</strong>
+      <span>Conductivitat elèctrica de l'aigua</span>
+    </a>
+
+    <a class="model-card" href="model-b.html">
+      <img src="imatges/model-b.webp" alt="Sensor amb flotador de desplaçament vertical">
+      <strong>B. Flotador vertical</strong>
+      <span>Accionament per translació</span>
+    </a>
+
+    <a class="model-card" href="model-b.html">
+      <img src="imatges/model-c.webp" alt="Sensor amb flotador i braç articulat">
+      <strong>B. Flotador articulat</strong>
+      <span>Accionament per palanca</span>
+    </a>
+
+  </div>
+
+  <p class="key">El disseny i l'experimentació amb aquests sensors ens permeten treballar conceptes com la conductivitat elèctrica, la flotabilitat, els sistemes de guiatge i les palanques, i explorar les possibilitats de la fabricació digital.</p>
+
+</section>
+
+<!-- 04. MATERIALS -->
+
+<section id="materials">
+
+  <h2>Materials i criteris de construcció</h2>
+
+  <p>Podem construir sensors de nivell d'aigua amb materials quotidians, adaptant-ne la tria a la solució constructiva escollida.</p>
+
+  <h3>Materials</h3>
+
+  <div class="material-list">
+
+    <div class="material">
+      <img src="imatges/material-recipients.webp"
+           alt="Recipients de plàstic transparents">
+      <div>
+        <h4>Recipients</h4>
+        <p>Ampolles, gots, carmanyoles o altres recipients, preferiblement transparents, que permetin observar el nivell de l'aigua i el funcionament del sensor.</p>
+      </div>
+    </div>
+
+    <div class="material">
+      <img src="imatges/material-electrodes.webp"
+           alt="Materials conductors">
+      <div>
+        <h4>Elèctrodes i contactes elèctrics</h4>
+        <p>Varetes metàl·liques, tubs de coure, grafit, paper d'alumini o cinta de coure adhesiva. La tria dependrà del principi de detecció i del disseny del sensor.</p>
+      </div>
+    </div>
+
+    <div class="material">
+      <img src="imatges/material-flotadors.webp"
+           alt="Taps de suro i altres materials flotants">
+      <div>
+        <h4>Flotadors</h4>
+        <p>Taps de suro, poliestirè expandit o altres materials lleugers, poc absorbents i amb capacitat de flotació.</p>
+      </div>
+    </div>
+
+    <div class="material">
+      <img src="imatges/material-guies.webp"
+           alt="Tubs de plàstic transparents">
+      <div>
+        <h4>Elements de guiatge</h4>
+        <p>Tubs de plàstic, preferiblement transparents, que permetin el lliure desplaçament vertical del flotador
+        i l'entrada d'aigua.</p>
+      </div>
+    </div>
+
+    <div class="material">
+      <img src="imatges/material-mecanismes.webp"
+           alt="Materials per construir mecanismes i suports">
+      <div>
+        <h4>Elements mecànics i suports</h4>
+        <p>Pals de gelat, llistons, varetes, cargols i peces de plàstic per construir els suports, els braços articulats i els eixos de gir. També podem utilitzar peces fabricades amb impressió 3D.</p>
+      </div>
+    </div>
+
+    <div class="material">
+      <img src="imatges/material-connexions.webp"
+           alt="Pinces de cocodril i cables de connexió">
+      <div>
+        <h4>Connexions elèctriques</h4>
+        <p>Pinces de cocodril per al prototipatge
+        o cables per realitzar connexions
+        permanents.</p>
+      </div>
+    </div>
+
+  </div>
+
+<h3 class="orange">Fabricació digital</h3>
+
+<p>El tall làser i la impressió 3D ens permeten dissenyar
+i fabricar peces adaptades a les dimensions del recipient
+i a les característiques de cada sensor:</p>
+
+<ul>
+  <li>Suports per situar els elèctrodes a diferents altures.</li>
+  <li>Guies per al desplaçament vertical del flotador.</li>
+  <li>Suports, palanques i elements d'articulació.</li>
+  <li>Topalls per limitar el recorregut dels elements mòbils.</li>
+</ul>
+
+</section>
+
+<!-- ASSAIGS I CARACTERITZACIÓ -->
+<section id="caracteritzacio">
+
+  <h2>Assaigs i caracterització</h2>
+
+  <p>Un cop construït el sensor, podem realitzar diferents
+  assaigs per analitzar-ne el comportament i valorar
+  la fiabilitat de la detecció del nivell d'aigua.
+  Comprovarem l'estat del sensor mitjançant la placa
+  controladora.</p>
+
+  <div class="assaigs-list">
+
+    <article class="assaig">
+      <img src="imatges/assaig-1-nivells.webp"
+           alt="Recipient amb sensor de nivell i escala graduada">
+
+      <div>
+        <h3 class="orange">Nivells d'activació i desactivació</h3>
+
+        <p>Determinem a quina altura de l'aigua
+        es produeixen els canvis d'estat del sensor.</p>
+
+        <ul>
+          <li>Col·loquem una escala graduada al lateral
+          del recipient.</li>
+          <li>Omplim progressivament el recipient i anotem
+          el nivell d'aigua en el moment de l'activació.</li>
+          <li>Buidem progressivament el recipient i anotem
+          el nivell de desactivació.</li>
+          <li>Comparem els dos valors obtinguts.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="assaig">
+      <img src="imatges/assaig-2-repetibilitat.webp"
+           alt="Cicles successius d'ompliment i buidatge">
+
+      <div>
+        <h3 class="orange">Repetibilitat</h3>
+
+        <p>Comprovem si el sensor detecta els mateixos
+        nivells en mesures successives.</p>
+
+        <ul>
+          <li>Realitzem cinc cicles d'ompliment i buidatge
+          del recipient.</li>
+          <li>Registrem els nivells d'activació i
+          desactivació en cada cicle.</li>
+          <li>Comparem els resultats i analitzem
+          les possibles variacions.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="assaig">
+      <img src="imatges/assaig-3-estabilitat.webp"
+           alt="Sensor de nivell amb oscil·lacions de l'aigua">
+
+      <div>
+        <h3 class="orange">Estabilitat de la detecció</h3>
+
+        <p>Analitzem el comportament del sensor davant
+        de petites oscil·lacions del nivell d'aigua.</p>
+
+        <ul>
+          <li>Situem el nivell d'aigua a prop del
+          nivell d'activació del sensor.</li>
+          <li>Provocarem petites ondulacions a la
+          superfície de l'aigua.</li>
+          <li>Observem si es produeixen activacions
+          i desactivacions successives.</li>
+          <li>Proposem possibles millores constructives
+          o de programació.</li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="key">
+    Per poder comparar els resultats de diferents prototips,
+    cal realitzar els assaigs en les mateixes condicions.
+    Si el sensor permet detectar diversos nivells,
+    repetirem els assaigs per a cadascun.
+  </p>
+
+</section>
+
+<!-- CONNEXIÓ I PROGRAMACIÓ -->
+<section id="connexio">
+
+  <h2>Connexió i programació</h2>
+
+  <p>La connexió i programació del sensor depenen
+  del model constructiu escollit:</p>
+
+   <li><strong>Model A (elèctrodes):</strong> utilitzem
+  entrades analògiques i establim llindars de detecció.<br>
+  Consulta la guia tècnica
+  <a href="../../guies-tecniques/entrades-analogiques.html"
+     target="_blank" rel="noopener"
+     style="color: var(--taronja); text-decoration: none;">↗ Sensors resistius</a>.
+  </li>
+
+  <li><strong>Models B i C (flotadors):</strong> utilitzem
+  entrades digitals per detectar l'obertura i el tancament
+  dels contactes elèctrics.<br>
+  Consulta la guia tècnica
+  <a href="../../guies-tecniques/entrades-digitals.html"
+     target="_blank" rel="noopener"
+     style="color: var(--taronja); text-decoration: none;">↗ Sensors digitals</a>.
+  </li>
+</ul>
+
+</section>
+
+<footer class="peu-pagina">
+
+  <div>
+    FABRIQUEM SENSORS!
+
+    <div>
+      Recurs desenvolupat en el marc del projecte
+      <a href="https://projectes.xtec.cat/steamcat/proposteam-2/"
+         target="_blank" rel="noopener"
+         style="display: inline; color: var(--taronja); text-decoration: none;">
+        propoSTEAM</a>
+      del programa STEAMcat.
+    </div>
+  </div>
+
+  <div class="peu-credits">
+
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+       target="_blank" rel="noopener"
+       title="Reconeixement-NoComercial-CompartirIgual 4.0 Internacional">
+
+      <img src="../imatges/Creative Commons BY-NC-SA.png"
+           alt="Creative Commons BY-NC-SA 4.0">
+
+    </a>
+
+    <div class="peu-autoria">
+      <span>Carolina Crespo López</span>
+      <div class="peu-icones">
+        <a href="mailto:ccrespo@xtec.cat" title="ccrespo@xtec.cat">
+          <img src="../imatges/gmail.svg" alt="Gmail">
+        </a>
+        <a href="https://x.com/Tecno_Logics"
+           target="_blank" rel="noopener" title="Perfil a X">
+          <img src="../imatges/x.svg" alt="X">
+        </a>
+        <a href="https://www.linkedin.com/in/carolina-crespo-aa1715273/"
+          target="_blank" rel="noopener" title="Perfil a LinkedIn">
+          <img src="../imatges/linkedin.svg" alt="LinkedIn">
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer> 
+ 
+    </main>
+  </div>
+</body>
+</html>
