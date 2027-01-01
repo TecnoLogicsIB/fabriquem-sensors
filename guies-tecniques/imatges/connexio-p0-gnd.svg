@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="780" viewBox="0 0 1024 780" role="img" aria-labelledby="title">
+  <title id="title">Sensor digital: interruptor obert entre P0 i GND</title>
+  <rect x="111" y="50" width="802" height="320" rx="35" fill="#2D3339"/>
+  <g fill="#A5A7A9">
+    <rect x="433" y="72" width="18" height="18"/>
+    <rect x="468" y="72" width="18" height="18"/>
+    <rect x="503" y="72" width="18" height="18"/>
+    <rect x="538" y="72" width="18" height="18"/>
+    <rect x="573" y="72" width="18" height="18"/>
+    <rect x="433" y="99" width="18" height="18"/>
+    <rect x="468" y="99" width="18" height="18"/>
+    <rect x="503" y="99" width="18" height="18"/>
+    <rect x="538" y="99" width="18" height="18"/>
+    <rect x="573" y="99" width="18" height="18"/>
+    <rect x="433" y="126" width="18" height="18"/>
+    <rect x="468" y="126" width="18" height="18"/>
+    <rect x="503" y="126" width="18" height="18"/>
+    <rect x="538" y="126" width="18" height="18"/>
+    <rect x="573" y="126" width="18" height="18"/>
+    <rect x="433" y="153" width="18" height="18"/>
+    <rect x="468" y="153" width="18" height="18"/>
+    <rect x="503" y="153" width="18" height="18"/>
+    <rect x="538" y="153" width="18" height="18"/>
+    <rect x="573" y="153" width="18" height="18"/>
+    <rect x="433" y="180" width="18" height="18"/>
+    <rect x="468" y="180" width="18" height="18"/>
+    <rect x="503" y="180" width="18" height="18"/>
+    <rect x="538" y="180" width="18" height="18"/>
+    <rect x="573" y="180" width="18" height="18"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="44" text-anchor="middle" fill="#FFFFFF">
+    <text x="193" y="245">0</text>
+    <text x="353" y="245">1</text>
+    <text x="512" y="245">2</text>
+    <text x="671" y="245">3V</text>
+    <text x="832" y="245">GND</text>
+  </g>
+  <g fill="#F4CB42" stroke="none">
+    <circle cx="193" cy="316" r="44"/>
+    <circle cx="353" cy="316" r="44"/>
+    <circle cx="512" cy="316" r="44"/>
+    <circle cx="671" cy="316" r="44"/>
+    <circle cx="832" cy="316" r="44"/>
+  </g>
+  <g fill="#2D3339">
+    <circle cx="193" cy="316" r="20"/>
+    <circle cx="353" cy="316" r="20"/>
+    <circle cx="512" cy="316" r="20"/>
+    <circle cx="671" cy="316" r="20"/>
+    <circle cx="832" cy="316" r="20"/>
+  </g>
+  <!-- Cable del pin P0 i cable de retorn -->
+  <g fill="none" stroke-width="9" stroke-linejoin="miter">
+    <path d="M193 316 V614 H433.5" stroke="#64748B"/>
+    <path d="M832 316 V614 H591.5" stroke="#64748B"/>
+  </g>
+  <!-- Interruptor normalment obert: palanca i dos contactes -->
+  <path d="M433.5 614 L576.5 543" fill="none" stroke="#FF4F04" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#2D3339">
+    <circle cx="433.5" cy="614" r="8.5"/>
+    <circle cx="591.5" cy="614" r="8.5"/>
+  </g>
+  <text x="512.5" y="746" font-family="Arial, Helvetica, sans-serif" font-size="44" text-anchor="middle" fill="#2D3339">Sensor</text>
+</svg>

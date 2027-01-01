@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="780" viewBox="0 0 1024 780" role="img" aria-labelledby="title">
+  <title id="title">Sensor tàctil capacitiu connectat a P0</title>
+  <rect x="111" y="50" width="802" height="320" rx="35" fill="#2D3339"/>
+  <g fill="#A5A7A9">
+    <rect x="433" y="72" width="18" height="18"/>
+    <rect x="468" y="72" width="18" height="18"/>
+    <rect x="503" y="72" width="18" height="18"/>
+    <rect x="538" y="72" width="18" height="18"/>
+    <rect x="573" y="72" width="18" height="18"/>
+    <rect x="433" y="99" width="18" height="18"/>
+    <rect x="468" y="99" width="18" height="18"/>
+    <rect x="503" y="99" width="18" height="18"/>
+    <rect x="538" y="99" width="18" height="18"/>
+    <rect x="573" y="99" width="18" height="18"/>
+    <rect x="433" y="126" width="18" height="18"/>
+    <rect x="468" y="126" width="18" height="18"/>
+    <rect x="503" y="126" width="18" height="18"/>
+    <rect x="538" y="126" width="18" height="18"/>
+    <rect x="573" y="126" width="18" height="18"/>
+    <rect x="433" y="153" width="18" height="18"/>
+    <rect x="468" y="153" width="18" height="18"/>
+    <rect x="503" y="153" width="18" height="18"/>
+    <rect x="538" y="153" width="18" height="18"/>
+    <rect x="573" y="153" width="18" height="18"/>
+    <rect x="433" y="180" width="18" height="18"/>
+    <rect x="468" y="180" width="18" height="18"/>
+    <rect x="503" y="180" width="18" height="18"/>
+    <rect x="538" y="180" width="18" height="18"/>
+    <rect x="573" y="180" width="18" height="18"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="44" text-anchor="middle" fill="#FFFFFF">
+    <text x="193" y="245">0</text>
+    <text x="353" y="245">1</text>
+    <text x="512" y="245">2</text>
+    <text x="671" y="245">3V</text>
+    <text x="832" y="245">GND</text>
+  </g>
+  <g fill="#F4CB42" stroke="none">
+    <circle cx="193" cy="316" r="44"/>
+    <circle cx="353" cy="316" r="44"/>
+    <circle cx="512" cy="316" r="44"/>
+    <circle cx="671" cy="316" r="44"/>
+    <circle cx="832" cy="316" r="44"/>
+  </g>
+  <g fill="#2D3339">
+    <circle cx="193" cy="316" r="20"/>
+    <circle cx="353" cy="316" r="20"/>
+    <circle cx="512" cy="316" r="20"/>
+    <circle cx="671" cy="316" r="20"/>
+    <circle cx="832" cy="316" r="20"/>
+  </g>
+  <!-- Connexió única a l'elèctrode -->
+  <path d="M193 316 V460 H512 V542" fill="none" stroke="#64748B" stroke-width="9" stroke-linejoin="round"/>
+  <g>
+    <rect x="400" y="525" width="224" height="160" rx="8" fill="#D1D5DB" stroke="#64748B" stroke-width="4"/>
+    <rect x="408" y="559" width="208" height="118" rx="3" fill="#F4CB42"/>
+    <circle cx="512" cy="542" r="7" fill="#64748B"/>
+    <text x="512" y="746" font-family="Arial, Helvetica, sans-serif" font-size="44" text-anchor="middle" fill="#2D3339">Elèctrode</text>
+  </g>
+  <!-- Tram final del conductor, sobre la superfície metàl·lica -->
+  <path d="M512 525 V542" fill="none" stroke="#64748B" stroke-width="9"/>
+</svg>

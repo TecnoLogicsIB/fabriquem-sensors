@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 0 590 205" role="img" aria-labelledby="t d">
+  <title id="t">Detecció de canvis d'estat</title>
+  <desc id="d">La lectura digital passa d'1 a 0 quan el sensor s'activa i de 0 a 1 quan es desactiva.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="200" y="36" width="240" height="115" fill="#FFF2EB"/>
+    <g fill="none" stroke="#CCCCCC" stroke-dasharray="4 4">
+      <path d="M65 55 H610 M65 125 H610"/>
+    </g>
+    <path d="M65 25 V151 H616 M611 147 L617 151 L611 155 M61 31 L65 24 L69 31" fill="none" stroke="#666666" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <g fill="#666666" font-size="12">
+      <text x="64" y="15">Lectura digital</text>
+      <text x="133" y="45" text-anchor="middle">Sensor desactivat</text>
+      <text x="320" y="115" text-anchor="middle">Sensor activat</text>
+      <text x="525" y="45" text-anchor="middle">Sensor desactivat</text>
+      <text x="616" y="168" text-anchor="end">Temps</text>
+    </g>
+    <g fill="#333333" font-size="14" text-anchor="middle">
+      <text x="48" y="59">1</text>
+      <text x="48" y="129">0</text>
+    </g>
+    <path d="M65 55 H200 V125 H440 V55 H609" fill="none" stroke="#286DA5" stroke-width="2.8" stroke-linejoin="round"/>
+    <g stroke="#FF4F04" stroke-width="1.2" stroke-dasharray="3 3">
+      <path d="M200 125 V168 M440 125 V168"/>
+    </g>
+    <g fill="#FF4F04">
+      <circle cx="200" cy="125" r="3.5"/>
+      <circle cx="440" cy="55" r="3.5"/>
+      <g font-size="13" text-anchor="middle">
+        <text x="200" y="183">Activació</text>
+        <text x="440" y="183">Desactivació</text>
+      </g>
+    </g>
+  </g>
+</svg>
