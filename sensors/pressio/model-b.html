@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Làmina perforada · Sensor de pressió</title>
+  <link rel="stylesheet" href="../../css/estil.css">
+</head>
+<body>
+  <!-- CAPÇALERA I ÍNDEX: enllaços a les seccions de la mateixa pàgina -->
+  <div class="layout">
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <a class="brand" href="../../index.html">
+        <span aria-hidden="true">⚙</span>
+        FABRIQUEM SENSORS!
+      </a>
+      <p class="collection">
+        Guies de construcció i experimentació
+      </p>
+    </div>
+    <nav aria-label="Índex de la guia">
+      <p class="nav-title">
+        <a href="index.html#presentacio">SENSOR DE PRESSIÓ</a>
+      </p>
+
+      <a href="index.html#presentacio">Presentació i aplicacions</a>
+      <a href="index.html#principi">Principi de funcionament</a>
+      <a href="index.html#propostes">Propostes constructives</a>
+
+      <a class="sub" href="model-a.html">A. Separadors laterals</a>
+      <a class="sub active" href="model-b.html">B. Làmina perforada</a>
+      <a class="sub" href="model-c.html">C. Tapa articulada</a>
+
+      <a href="index.html#materials">Criteris de construcció</a>
+
+      <a href="index.html#caracteritzacio">Assaigs i caracterització</a>
+      <a href="../../guies-tecniques/entrades-digitals.html">Connexió i programació</a>
+
+      <a class="nav-home" href="../../index.html">← Tornar a l'inici</a>
+    </nav>
+  </aside>
+
+  <main id="contingut">
+
+    <header class="hero model-hero">
+      <div class="hero-title">
+        <div>
+          <p class="model-context">SENSOR DE PRESSIÓ</p>
+          <h1>B. LÀMINA PERFORADA</h1>
+          <p class="subtitle">Contacte elèctric a través d'orificis</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 05. MODEL B -->
+    <section id="model-b" class="model">
+      
+      <p>Aquest model està format per dues plaques de cartró, amb les cares interiors recobertes de paper d'alumini. Entre les plaques es col·loca una làmina perforada de material elàstic i aïllant, que manté les superfícies conductores separades en repòs.<br>
+      En pressionar la placa superior, la deformació dels materials permet que les superfícies conductores entrin en contacte a través dels orificis de la làmina separadora. En retirar la força, els materials recuperen la seva forma inicial i els contactes tornen a separar-se.</p>
+
+      <div class="model-views">
+
+        <figure>
+          <img class="model-photo"
+               src="imatges/model-b-foto.webp"
+               alt="Exemple de sensor amb làmina perforada">
+          <figcaption>Exemple constructiu</figcaption>
+        </figure>
+
+        <figure>
+          <img src="imatges/model-b-sensor.webp"
+               alt="Sensor muntat">
+          <figcaption>Sensor muntat</figcaption>
+        </figure>
+
+        <figure>
+          <img src="imatges/model-b2.webp"
+               alt="Vista explosionada del sensor">
+          <figcaption>Vista explosionada</figcaption>
+        </figure>
+
+      </div>
+
+      <h3 class="orange">Materials i construcció</h3>
+
+      <p>Per construir aquest model necessitem:</p>
+
+      <ul>
+        <li>Dues plaques de suport (15 × 15 cm, orientativament).</li>
+        <li>Dues làmines de material conductor.</li>
+        <li>Una làmina de material elàstic i aïllant.</li>
+        <li>Elements d'unió i dos cables de connexió.</li>
+      </ul>
+
+      <p>Els orificis de la làmina separadora es poden fer amb un 
+      trepant de paper, un encuny o unes tisores, segons el material, 
+      el gruix i les dimensions dels orificis.</p>
+
+      <p class="experimenta">
+  Consulta l'apartat
+  <a class="internal-link" href="index.html#materials">Criteris de construcció</a>
+  per conèixer les diferents opcions de materials i els criteris per seleccionar-los.
+  <a class="internal-link" href="index.html#materials" aria-label="Ves a Criteris de construcció">→</a>
+</p>
+
+
+      <h3 class="orange">Experimentem amb el disseny</h3>
+      <p>Les característiques de la làmina separadora i la geometria dels orificis influeixen en el comportament del sensor. L'experimentació amb aquests elements del disseny ens permet treballar conceptes de geometria, càlcul de superfícies, flexió i distribució de càrregues.</p>
+
+      <div class="experiments">
+
+        <article>
+          <img src="imatges/exp-b1-materials.webp"
+               alt="Plaques de diferents materials i gruixos">
+          <h4>Material i gruix de la làmina</h4>
+          <p>Comparem diferents materials i gruixos per estudiar la compressibilitat i la recuperació elàstica.</p>
+        </article>
+
+        <article>
+          <img src="imatges/exp-b2-nombre.webp"
+               alt="Nombre i dimensions dels orificis">
+          <h4>Nombre i dimensions dels orificis</h4>
+          <p>Modifiquem el nombre i la mida dels orificis per analitzar com influeixen en el llindar d'activació.</p>
+        </article>
+
+        <article>
+          <img src="imatges/exp-b3-forma.webp"
+               alt="Forma dels orificis">
+          <h4>Forma dels orificis</h4>
+          <p>Comparem orificis circulars, quadrats i rectangulars amb superfícies equivalents.</p>
+        </article>
+
+        <article>
+          <img src="imatges/exp-b4-distribucio.webp"
+               alt="Distribució dels orificis">
+          <h4>Distribució dels orificis</h4>
+          <p>Modifiquem la posició dels orificis per estudiar la resposta del sensor en diferents punts de la superfície.</p>
+        </article>
+
+      </div>
+
+      <p class="experimenta">
+   Consulta l'apartat
+    <a class="internal-link" href="index.html#caracteritzacio">Caracterització del sensor</a>
+    per conèixer diferents procediments experimentals que et
+    permetran analitzar i comparar el comportament dels prototips.
+    <a class="internal-link" href="index.html#caracteritzacio" aria-label="Ves a Caracterització del sensor">→</a>
+</p>
+
+      <h3 class="orange">Fabricació digital</h3>
+      <p>Podem utilitzar eines de disseny digital, com Inkscape o Tinkercad, per crear làmines separadores amb diferents configuracions d'orificis, controlant-ne amb precisió el nombre, les dimensions, la forma i la distribució.</p>
+      <p>El <strong>tall làser</strong> ens permet fabricar aquestes làmines utilitzant materials compatibles amb aquesta tècnica. També podem recórrer a la <strong>impressió 3D</strong> amb filaments flexibles (TPU) per experimentar amb diferents gruixos, geometries i densitats de farciment.</p>
+
+      <h3 class="orange">Models de referència</h3>
+      <p>Aquests exemples ens permeten descobrir altres maneres de construir sensors basats en el mateix principi de funcionament i trobar idees per adaptar o millorar el nostre disseny:</p>
+
+      <div class="reference-grid">
+
+        <a href="https://learn.sparkfun.com/tutorials/ldk-experiment-4-make-your-own-button/all"
+           target="_blank" rel="noopener">
+          <img src="imatges/ref-b1.webp" alt="Make Your Own Button">
+          <span>Botó de pressió amb feltre<br>i capa intermèdia perforada<br>
+          <span style="font-size: 0.85em;">SparkFun ↗</span></span>
+        </a>
+
+        <a href="https://selfsufficientprojects.com/how-to-make-a-pressure-sensor-pad-to-know-when-you-have-an-intruder-on-your-property/"
+           target="_blank" rel="noopener">
+          <img src="imatges/ref-b2.webp" alt="Pressure Sensor Pad">
+          <span>Catifa detectora de pas<br>i làmina d'escuma perforada<br>
+          <span style="font-size: 0.85em;">Self Sufficient Projects ↗</span></span>
+        </a>
+
+        <a href="https://class.textile-academy.org/2024/reina-raveles/assignments/week05/"
+           target="_blank" rel="noopener">
+          <img src="imatges/ref-b3.webp" alt="Push It Switch">
+          <span>Sensor tèxtil multicapa<br>amb separador flexible perforat<br>
+          <span style="font-size: 0.85em;">Textile Academy ↗</span></span>
+        </a>
+
+      </div>
+    </section>
+
+    <div class="next-step">
+      Seguim:
+      <a class="internal-link" href="../../guies-tecniques/entrades-digitals.html">
+        Connexió i programació del sensor →
+      </a>
+    </div>
+
+   <footer class="peu-pagina">
+
+  <div>
+    FABRIQUEM SENSORS!
+
+    <div>
+      Recurs desenvolupat en el marc del projecte
+      <a href="https://projectes.xtec.cat/steamcat/proposteam-2/"
+         target="_blank" rel="noopener"
+         style="display: inline; color: var(--taronja); text-decoration: none;">
+        propoSTEAM</a>
+      del programa STEAMcat.
+    </div>
+  </div>
+
+  <div class="peu-credits">
+
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca"
+       target="_blank" rel="noopener"
+       title="Reconeixement-NoComercial-CompartirIgual 4.0 Internacional">
+
+      <img src="../imatges/Creative Commons BY-NC-SA.png"
+           alt="Creative Commons BY-NC-SA 4.0">
+
+    </a>
+
+    <div class="peu-autoria">
+      <span>Carolina Crespo López</span>
+      <div class="peu-icones">
+        <a href="mailto:ccrespo@xtec.cat" title="ccrespo@xtec.cat">
+          <img src="../imatges/gmail.svg" alt="Gmail">
+        </a>
+        <a href="https://x.com/Tecno_Logics"
+           target="_blank" rel="noopener" title="Perfil a X">
+          <img src="../imatges/x.svg" alt="X">
+        </a>
+        <a href="https://www.linkedin.com/in/carolina-crespo-aa1715273/"
+          target="_blank" rel="noopener" title="Perfil a LinkedIn">
+          <img src="../imatges/linkedin.svg" alt="LinkedIn">
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer> 
+
+     
+  </main>
+  </div>
+</body>
+</html>
